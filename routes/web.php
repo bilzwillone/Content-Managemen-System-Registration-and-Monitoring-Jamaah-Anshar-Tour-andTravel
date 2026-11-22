@@ -17,6 +17,7 @@ use App\Http\Controllers\Karyawan\JamaahGroupController;
 use App\Http\Controllers\Karyawan\DepartureChecklistController;
 use App\Http\Controllers\Karyawan\DepartureRoomAssignmentController;
 use App\Http\Controllers\Karyawan\DeparturePreparationController;
+use App\Http\Controllers\Karyawan\DashboardController as KaryawanDashboardController;
 use App\Http\Controllers\Muthawif\MuthawifController;
 use App\Http\Controllers\Muthawif\MuthawifActivityController;
 use App\Http\Controllers\Muthawif\MuthawifActivityReportController;
@@ -182,9 +183,8 @@ Route::middleware(['auth', 'role:karyawan'])
     ->name('karyawan.')
     ->group(function () {
 
-        Route::get('/', function () {
-            return view('dashboard.karyawan');
-        })->name('dashboard');
+        Route::get('/', [KaryawanDashboardController::class, 'index'])
+            ->name('dashboard');
 
         Route::resource('prospects', ProspectController::class);
 

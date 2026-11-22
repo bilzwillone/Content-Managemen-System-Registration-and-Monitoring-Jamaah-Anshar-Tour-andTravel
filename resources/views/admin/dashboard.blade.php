@@ -345,51 +345,5 @@
         </div>
     </section>
 
-    {{-- RINGKASAN WEBSITE --}}
-    <section>
-        <div class="mb-4">
-            <h2 class="text-lg font-bold text-gray-900">Ringkasan Website</h2>
-            <p class="mt-1 text-sm text-gray-500">
-                Ikhtisar konten yang dikelola melalui panel Admin.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-
-            <div class="rounded-2xl border border-gray-200 border-t-4 border-t-[#FFB22C] bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-gray-500">Halaman Website</p>
-                <p class="mt-4 text-3xl font-bold text-gray-900">
-                    {{ $websiteStats['pages'] }}
-                </p>
-                <p class="mt-2 text-xs text-gray-400">Total halaman website</p>
-            </div>
-
-            <div class="rounded-2xl border border-gray-200 border-t-4 border-t-[#FFB22C] bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-gray-500">Paket Umroh</p>
-                <p class="mt-4 text-3xl font-bold text-gray-900">
-                    {{ $websiteStats['packages'] }}
-                </p>
-                <p class="mt-2 text-xs text-gray-400">Total paket terdaftar</p>
-            </div>
-
-            <div class="rounded-2xl border border-gray-200 border-t-4 border-t-[#FFB22C] bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-gray-500">Testimoni</p>
-                <p class="mt-4 text-3xl font-bold text-gray-900">
-                    {{ $websiteStats['testimonials'] }}
-                </p>
-                <p class="mt-2 text-xs text-gray-400">Total testimoni jamaah</p>
-            </div>
-
-            <div class="rounded-2xl border border-gray-200 border-t-4 border-t-[#FFB22C] bg-white p-5 shadow-sm">
-                <p class="text-sm font-medium text-gray-500">Galeri Foto</p>
-                <p class="mt-4 text-3xl font-bold text-gray-900">
-                    {{ $websiteStats['galleries'] }}
-                </p>
-                <p class="mt-2 text-xs text-gray-400">Total dokumentasi foto</p>
-            </div>
-
-        </div>
-    </section>
-
 </div>
 @endsection
