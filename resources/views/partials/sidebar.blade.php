@@ -191,7 +191,7 @@
 
             <div>
                 <h1 class="text-sm font-bold text-[#FDD52E]">
-                    ANSAR TRAVEL
+                    ANSHAR TRAVEL
                 </h1>
                 <p class="mt-1 text-xs text-gray-400">
                     Management System

@@ -17,27 +17,64 @@
     @include('partials.public-navbar')
 
     <main>
-
         {{-- HERO HALAMAN PAKET --}}
-        <section class="bg-[#FDD52E] px-5 py-20 text-center md:py-28">
-            <div class="mx-auto max-w-4xl">
+        <section
+            class="relative flex min-h-[480px] items-center overflow-hidden bg-gray-950 px-5 py-24 md:min-h-[540px] md:py-32"
+        >
+            {{-- BACKGROUND IMAGE --}}
+            <div
+                class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('{{ asset('images/hero-kaaba.jpg') }}');"
+            ></div>
 
-                <span class="text-sm font-bold uppercase tracking-widest text-gray-800">
-                    ANSAR TRAVEL
-                </span>
+            {{-- DARK OVERLAY --}}
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/85 to-gray-950/25"></div>
 
-                <h1 class="mt-5 text-3xl font-extrabold leading-tight text-gray-900 md:text-5xl">
-                    Pilihan Paket Perjalanan Umroh
-                </h1>
+            {{-- CONTENT --}}
+            <div class="relative z-10 mx-auto w-full max-w-7xl">
+                <div class="max-w-2xl">
 
-                <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-800">
-                    Temukan paket perjalanan ibadah umroh bersama Ansar Travel
-                    dengan pilihan fasilitas, harga, dan jadwal keberangkatan
-                    yang sesuai dengan kebutuhan Anda.
-                </p>
+                    {{-- LABEL --}}
+                    <span class="inline-flex items-center rounded-full border border-amber-400/50 bg-gray-950/40 px-5 py-2 text-xs font-bold tracking-wide text-amber-400 md:text-sm">
+                        Pilihan Perjalanan Ansar Travel
+                    </span>
 
+                    {{-- TITLE --}}
+                    <h1 class="mt-7 text-4xl font-extrabold leading-tight text-white sm:text-5xl md:text-6xl">
+                        Temukan Perjalanan Umrah
+                        <span class="text-amber-400">Impian Anda</span>
+                    </h1>
+
+                    {{-- DESCRIPTION --}}
+                    <p class="mt-6 max-w-xl text-sm leading-7 text-gray-200 sm:text-base sm:leading-8">
+                        Jelajahi pilihan paket perjalanan umrah bersama Ansar Travel.
+                        Temukan informasi fasilitas, durasi perjalanan, dan jadwal
+                        keberangkatan untuk mempersiapkan ibadah Anda menuju Tanah Suci.
+                    </p>
+
+                    {{-- BUTTONS --}}
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
+
+                        <a
+                            href="#daftar-paket"
+                            class="inline-flex items-center justify-center rounded-full bg-amber-400 px-7 py-4 text-sm font-bold text-gray-950 transition hover:bg-amber-500"
+                        >
+                            Lihat Paket Umrah
+                        </a>
+
+                        <a
+                            href="/kontak"
+                            class="inline-flex items-center justify-center rounded-full border border-white/60 bg-white/5 px-7 py-4 text-sm font-bold text-white transition hover:bg-white hover:text-gray-950"
+                        >
+                            Konsultasi Sekarang
+                        </a>
+
+                    </div>
+
+                </div>
             </div>
         </section>
+
 
         {{-- DAFTAR PAKET --}}
         <section class="bg-gray-50 px-5 py-16 md:py-20">

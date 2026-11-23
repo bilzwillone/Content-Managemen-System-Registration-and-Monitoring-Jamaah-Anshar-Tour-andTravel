@@ -260,6 +260,12 @@ Route::middleware(['auth', 'role:karyawan'])
                 'update'
             ])->name('checklists.update');
 
+            // Simpan seluruh perubahan checklist sekaligus
+            Route::put('/{preparation}/checklists', [
+                DepartureChecklistController::class,
+                'updateBulk'
+            ])->name('checklists.bulk-update');
+
             // Hapus checklist
             Route::delete('/{preparation}/checklists/{checklist}', [
                 DepartureChecklistController::class,

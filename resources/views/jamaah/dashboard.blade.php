@@ -10,10 +10,11 @@
 <div class="flex min-h-screen">
     @include('partials.sidebar')
 
-    <main class="min-w-0 flex-1 p-5 lg:p-8">
-        <div class="mx-auto max-w-7xl space-y-7">
+    <main class="min-w-0 flex-1 px-4 py-5 sm:px-6 lg:px-8">
+        <div class="w-full space-y-6">
+
             <header>
-                <p class="text-sm font-semibold text-yellow-700">PORTAL JAMAAH ANSAR TRAVEL</p>
+                <p class="text-sm font-semibold text-black-900">PORTAL JAMAAH ANSAR TRAVEL</p>
                 <h1 class="mt-2 text-2xl font-bold text-gray-900">Dashboard Jamaah</h1>
                 <p class="mt-1 text-sm text-gray-500">Ringkasan informasi pendaftaran dan perjalanan Anda.</p>
             </header>
@@ -39,24 +40,8 @@
                     </div>
                 </section>
             @else
-                <section class="relative overflow-hidden rounded-2xl bg-[#171717] p-7 text-white shadow-sm">
-                    <div class="absolute -right-10 -top-12 h-48 w-48 rounded-full bg-[#FDD52E]/10"></div>
-                    <div class="relative">
-                        <p class="text-sm text-gray-300">Assalamu'alaikum,</p>
-                        <h2 class="mt-2 text-2xl font-bold md:text-3xl">{{ $jamaah->name }}</h2>
-                        <p class="mt-3 text-sm text-gray-300">
-                            {{ $jamaah->package?->name ?? 'Paket belum ditentukan' }}
-                            <span class="mx-1 text-[#FDD52E]">·</span>
-                            No. Registrasi {{ $jamaah->registration_number ?? '-' }}
-                        </p>
-                    </div>
-                </section>
 
                 <section>
-                    <div class="mb-4">
-                        <h2 class="text-lg font-bold text-gray-900">Ringkasan Pendaftaran</h2>
-                        <p class="mt-1 text-sm text-gray-500">Pantau status administrasi dan pembayaran Anda.</p>
-                    </div>
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                         <div class="rounded-2xl border border-gray-200 border-t-4 border-t-[#FFB22C] bg-white p-5 shadow-sm">
                             <p class="text-sm text-gray-500">Status Pendaftaran</p>

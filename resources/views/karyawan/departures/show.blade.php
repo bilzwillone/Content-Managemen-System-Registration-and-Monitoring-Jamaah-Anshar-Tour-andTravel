@@ -19,12 +19,12 @@
         @include('partials.sidebar')
 
         {{-- Main Content --}}
-        <main class="min-w-0 flex-1 p-6 lg:p-8">
+        <main class="min-w-0 flex-1 p-4 lg:p-8">
 
-            <div class="mx-auto max-w-7xl">
+            <div class="mx-auto max-w-[1400px]">
 
                 {{-- Header --}}
-                <div class="mb-8">
+                <div class="mb-5">
 
                     <a
                         href="{{ route('karyawan.departures.index') }}"
@@ -55,13 +55,13 @@
 
                 {{-- Notifications --}}
                 @if (session('success'))
-                    <div class="mb-6 rounded-lg border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-700">
+                    <div class="mb-4 rounded-lg border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-700">
                         {{ session('success') }}
                     </div>
                 @endif
 
                 @if ($errors->any())
-                    <div class="mb-6 rounded-lg border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+                    <div class="mb-4 rounded-lg border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
 
                         <p class="font-semibold">
                             Terjadi kesalahan:
@@ -77,15 +77,15 @@
                 @endif
 
                 {{-- Schedule Summary --}}
-                <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                    <div class="border-b border-gray-200 px-6 py-5">
+                    <div class="border-b border-gray-200 px-4 py-3">
                         <h2 class="font-semibold text-gray-800">
                             Informasi Jadwal Keberangkatan
                         </h2>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
 
                         <div>
                             <p class="text-xs text-gray-400">Nama Jadwal</p>
@@ -120,7 +120,7 @@
                 </div>
 
                 {{-- Manifest Summary --}}
-                <div class="mb-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
+                <div class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
 
                     <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
                         <p class="text-sm text-gray-500">
@@ -177,10 +177,17 @@
                     @csrf
                     @method('PUT')
 
-                    {{-- Flight Information --}}
-                    <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                    <details class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                        <summary class="cursor-pointer list-none px-4 py-3 font-semibold text-gray-800 hover:bg-gray-50">
+                            Ubah Informasi Persiapan Keberangkatan
+                            <span class="ml-2 text-xs font-normal text-gray-500">(Penerbangan, hotel, transportasi, manasik, briefing, dan status)</span>
+                        </summary>
+                        <div class="border-t border-gray-100 p-4">
 
-                        <div class="border-b border-gray-200 px-6 py-5">
+                    {{-- Flight Information --}}
+                    <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
+                        <div class="border-b border-gray-200 px-4 py-3">
                             <h2 class="font-semibold text-gray-800">
                                 Informasi Penerbangan
                             </h2>
@@ -190,14 +197,14 @@
                             </p>
                         </div>
 
-                        <div class="space-y-6 p-6">
+                        <div class="space-y-6 p-4">
 
                             <div>
                                 <h3 class="mb-4 text-sm font-semibold text-gray-700">
                                     Penerbangan Keberangkatan
                                 </h3>
 
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
                                     <div>
                                         <label class="mb-2 block text-sm font-medium text-gray-700">
@@ -277,7 +284,7 @@
                                     Penerbangan Kepulangan
                                 </h3>
 
-                                <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
                                     <div>
                                         <label class="mb-2 block text-sm font-medium text-gray-700">
@@ -328,9 +335,9 @@
                     </div>
 
                     {{-- Makkah Hotel --}}
-                    <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                    <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                        <div class="border-b border-gray-200 px-6 py-5">
+                        <div class="border-b border-gray-200 px-4 py-3">
                             <h2 class="font-semibold text-gray-800">
                                 Hotel Makkah
                             </h2>
@@ -340,7 +347,7 @@
                             </p>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2">
 
                             <div class="md:col-span-2">
                                 <label class="mb-2 block text-sm font-medium text-gray-700">
@@ -399,9 +406,9 @@
                     </div>
 
                     {{-- Madinah Hotel --}}
-                    <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                    <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                        <div class="border-b border-gray-200 px-6 py-5">
+                        <div class="border-b border-gray-200 px-4 py-3">
                             <h2 class="font-semibold text-gray-800">
                                 Hotel Madinah
                             </h2>
@@ -411,7 +418,7 @@
                             </p>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2">
 
                             <div class="md:col-span-2">
                                 <label class="mb-2 block text-sm font-medium text-gray-700">
@@ -470,9 +477,9 @@
                     </div>
 
                     {{-- Transportation and Equipment --}}
-                    <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                    <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                        <div class="border-b border-gray-200 px-6 py-5">
+                        <div class="border-b border-gray-200 px-4 py-3">
 
                             <h2 class="font-semibold text-gray-800">
                                 Transportasi & Perlengkapan
@@ -484,7 +491,7 @@
 
                         </div>
 
-                        <div class="space-y-5 p-6">
+                        <div class="space-y-5 p-4">
 
                             <div>
 
@@ -521,9 +528,9 @@
                     </div>
 
                     {{-- Manasik --}}
-                    <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                    <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                        <div class="border-b border-gray-200 px-6 py-5">
+                        <div class="border-b border-gray-200 px-4 py-3">
 
                             <h2 class="font-semibold text-gray-800">
                                 Jadwal Manasik
@@ -535,7 +542,7 @@
 
                         </div>
 
-                        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2">
 
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">
@@ -583,9 +590,9 @@
                     </div>
 
                     {{-- Briefing --}}
-                    <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                    <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                        <div class="border-b border-gray-200 px-6 py-5">
+                        <div class="border-b border-gray-200 px-4 py-3">
 
                             <h2 class="font-semibold text-gray-800">
                                 Jadwal Briefing
@@ -597,7 +604,7 @@
 
                         </div>
 
-                        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2">
 
                             <div>
                                 <label class="mb-2 block text-sm font-medium text-gray-700">
@@ -645,15 +652,15 @@
                     </div>
 
                     {{-- General Notes and Status --}}
-                    <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                    <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                        <div class="border-b border-gray-200 px-6 py-5">
+                        <div class="border-b border-gray-200 px-4 py-3">
                             <h2 class="font-semibold text-gray-800">
                                 Status & Catatan Persiapan
                             </h2>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
+                        <div class="grid grid-cols-1 gap-4 p-4 md:grid-cols-2">
 
                             <div>
 
@@ -704,11 +711,11 @@
 
                         </div>
 
-                        <div class="flex justify-end border-t border-gray-200 bg-gray-50 px-6 py-4">
+                        <div class="flex justify-end border-t border-gray-200 bg-gray-50 px-4 py-3">
 
                             <button
                                 type="submit"
-                                class="rounded-lg bg-yellow-400 px-6 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-yellow-500"
+                                class="rounded-lg bg-yellow-400 px-4 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-yellow-500"
                             >
                                 Simpan Informasi Persiapan
                             </button>
@@ -717,12 +724,14 @@
 
                     </div>
 
+                        </div>
+                    </details>
                 </form>
 
                 {{-- Manifest Jamaah --}}
-                <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                    <div class="border-b border-gray-200 px-6 py-5">
+                    <div class="border-b border-gray-200 px-4 py-3">
 
                         <h2 class="font-semibold text-gray-800">
                             Manifest Jamaah
@@ -740,11 +749,11 @@
 
                             <thead class="bg-gray-50 text-xs uppercase text-gray-500">
                                 <tr>
-                                    <th class="px-6 py-4">No.</th>
-                                    <th class="px-6 py-4">Nama Jamaah</th>
-                                    <th class="px-6 py-4">Nomor HP</th>
-                                    <th class="px-6 py-4">Kelompok</th>
-                                    <th class="px-6 py-4">Status Anggota</th>
+                                    <th class="px-4 py-3">No.</th>
+                                    <th class="px-4 py-3">Nama Jamaah</th>
+                                    <th class="px-4 py-3">Nomor HP</th>
+                                    <th class="px-4 py-3">Kelompok</th>
+                                    <th class="px-4 py-3">Status Anggota</th>
                                 </tr>
                             </thead>
 
@@ -760,23 +769,23 @@
 
                                         <tr class="hover:bg-gray-50">
 
-                                            <td class="px-6 py-5 text-gray-500">
+                                            <td class="px-4 py-3 text-gray-500">
                                                 {{ $manifestNumber++ }}
                                             </td>
 
-                                            <td class="px-6 py-5 font-semibold text-gray-800">
+                                            <td class="px-4 py-3 font-semibold text-gray-800">
                                                 {{ $member->name }}
                                             </td>
 
-                                            <td class="px-6 py-5 text-gray-600">
+                                            <td class="px-4 py-3 text-gray-600">
                                                 {{ $member->phone ?? '-' }}
                                             </td>
 
-                                            <td class="px-6 py-5 text-gray-600">
+                                            <td class="px-4 py-3 text-gray-600">
                                                 {{ $group->name }}
                                             </td>
 
-                                            <td class="px-6 py-5">
+                                            <td class="px-4 py-3">
                                                 <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
                                                     {{ ucfirst($member->pivot->status) }}
                                                 </span>
@@ -789,7 +798,7 @@
                                 @empty
 
                                     <tr>
-                                        <td colspan="5" class="px-6 py-12 text-center text-gray-500">
+                                        <td colspan="5" class="px-4 py-12 text-center text-gray-500">
                                             Belum ada kelompok pada jadwal ini.
                                         </td>
                                     </tr>
@@ -798,7 +807,7 @@
 
                                 @if (($preparation->schedule?->groups->sum(fn($group) => $group->members->count()) ?? 0) === 0)
                                     <tr>
-                                        <td colspan="5" class="px-6 py-8 text-center text-sm text-gray-400">
+                                        <td colspan="5" class="px-4 py-8 text-center text-sm text-gray-400">
                                             Tambahkan jamaah melalui menu Kelompok & Muthawif untuk mengisi manifest.
                                         </td>
                                     </tr>
@@ -829,10 +838,10 @@
                     ];
                 @endphp
 
-                <div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+                <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
                     {{-- Header --}}
-                    <div class="border-b border-gray-200 px-6 py-5">
+                    <div class="border-b border-gray-200 px-4 py-3">
                         <h2 class="font-semibold text-gray-800">Room List</h2>
                         <p class="mt-1 text-sm text-gray-500">
                             Atur penempatan kamar jamaah selama berada di Makkah dan Madinah.
@@ -840,7 +849,7 @@
                     </div>
 
                     {{-- Form Tambah Room Assignment --}}
-                    <div class="border-b border-gray-100 bg-gray-50 p-6">
+                    <div class="border-b border-gray-100 bg-gray-50 p-4">
                         <h3 class="mb-4 text-sm font-semibold text-gray-800">
                             Tambahkan Pembagian Kamar
                         </h3>
@@ -956,7 +965,7 @@
                     </div>
 
                     {{-- Tabel Room List --}}
-                    <div class="border-b border-gray-200 px-6 py-5">
+                    <div class="border-b border-gray-200 px-4 py-3">
                         <h3 class="font-semibold text-gray-800">Daftar Penempatan Kamar</h3>
                         <p class="mt-1 text-sm text-gray-500">
                             Informasi kamar setiap jamaah pada masing-masing kota.
@@ -967,46 +976,46 @@
                         <table class="w-full min-w-[1050px] text-left text-sm">
                             <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
                                 <tr>
-                                    <th class="px-6 py-4">No.</th>
-                                    <th class="px-6 py-4">Nama Jamaah</th>
-                                    <th class="px-6 py-4">Lokasi</th>
-                                    <th class="px-6 py-4">Nomor Kamar</th>
-                                    <th class="px-6 py-4">Tipe Kamar</th>
-                                    <th class="px-6 py-4">Catatan</th>
-                                    <th class="px-6 py-4">Aksi</th>
+                                    <th class="px-4 py-3">No.</th>
+                                    <th class="px-4 py-3">Nama Jamaah</th>
+                                    <th class="px-4 py-3">Lokasi</th>
+                                    <th class="px-4 py-3">Nomor Kamar</th>
+                                    <th class="px-4 py-3">Tipe Kamar</th>
+                                    <th class="px-4 py-3">Catatan</th>
+                                    <th class="px-4 py-3">Aksi</th>
                                 </tr>
                             </thead>
 
                             <tbody class="divide-y divide-gray-100">
                                 @forelse ($preparation->roomAssignments as $index => $room)
                                     <tr class="align-top hover:bg-gray-50">
-                                        <td class="px-6 py-5 text-gray-500">
+                                        <td class="px-4 py-3 text-gray-500">
                                             {{ $index + 1 }}
                                         </td>
 
-                                        <td class="px-6 py-5 font-semibold text-gray-800">
+                                        <td class="px-4 py-3 font-semibold text-gray-800">
                                             {{ $room->jamaah?->name ?? '-' }}
                                         </td>
 
-                                        <td class="px-6 py-5">
+                                        <td class="px-4 py-3">
                                             <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $room->city === 'makkah' ? 'bg-green-50 text-green-700' : 'bg-blue-50 text-blue-700' }}">
                                                 {{ ucfirst($room->city) }}
                                             </span>
                                         </td>
 
-                                        <td class="px-6 py-5 font-medium text-gray-800">
+                                        <td class="px-4 py-3 font-medium text-gray-800">
                                             {{ $room->room_number }}
                                         </td>
 
-                                        <td class="px-6 py-5 text-gray-600">
+                                        <td class="px-4 py-3 text-gray-600">
                                             {{ $roomTypes[$room->room_type] ?? '-' }}
                                         </td>
 
-                                        <td class="px-6 py-5 text-gray-500">
+                                        <td class="px-4 py-3 text-gray-500">
                                             {{ $room->notes ?: '-' }}
                                         </td>
 
-                                        <td class="px-6 py-5">
+                                        <td class="px-4 py-3">
                                             <div class="w-64 space-y-3">
                                                 {{-- Form Edit --}}
                                                 <details>
@@ -1116,7 +1125,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="7" class="px-6 py-14 text-center">
+                                        <td colspan="7" class="px-4 py-14 text-center">
                                             <p class="font-semibold text-gray-700">
                                                 Belum ada pembagian kamar jamaah.
                                             </p>
@@ -1130,7 +1139,7 @@
                         </table>
                     </div>
 
-                    <div class="border-t border-gray-200 px-6 py-4">
+                    <div class="border-t border-gray-200 px-4 py-3">
                         <p class="text-xs text-gray-500">
                             Kapasitas kamar: Quad 4 orang, Triple 3 orang, Double 2 orang, dan Single 1 orang.
                             Satu jamaah dapat memiliki penempatan berbeda di Makkah dan Madinah.
@@ -1205,10 +1214,10 @@
     });
 @endphp
 
-<div class="mb-6 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+<div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
         {{-- Header --}}
-    <div class="flex flex-col gap-4 border-b border-gray-200 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex flex-col gap-4 border-b border-gray-200 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
             <h2 class="font-semibold text-gray-800">
@@ -1239,7 +1248,7 @@
 
     </div>
          {{-- Overall Checklist Progress --}}
-    <div class="border-b border-gray-200 bg-white p-6">
+    <div class="border-b border-gray-200 bg-white p-4">
 
         <h3 class="mb-4 font-semibold text-gray-800">
             Ringkasan Kesiapan Keberangkatan
@@ -1297,7 +1306,7 @@
 
     </div>
         {{-- Progress Per Jamaah --}}
-    <div class="border-b border-gray-200 p-6">
+    <div class="border-b border-gray-200 p-4">
 
         <h3 class="mb-1 font-semibold text-gray-800">
             Progres Checklist Per Jamaah
@@ -1381,7 +1390,7 @@
 
     </div>
     {{-- Add Checklist Form --}}
-    <div class="border-b border-gray-100 bg-gray-50 p-6">
+    <div class="border-b border-gray-100 bg-gray-50 p-4">
 
         <h3 class="mb-4 text-sm font-semibold text-gray-800">
             Tambahkan Item Checklist
@@ -1589,244 +1598,146 @@
     </div>
 
     {{-- Checklist Table --}}
-    <div class="border-b border-gray-200 px-6 py-5">
+    <div class="border-b border-gray-200 px-4 py-3">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h3 class="font-semibold text-gray-800">Daftar Pemeriksaan Jamaah</h3>
+                <p class="mt-1 text-xs text-gray-500">Ubah status, item wajib, dan catatan. Simpan seluruh perubahan sekaligus.</p>
+            </div>
 
-        <h3 class="font-semibold text-gray-800">
-            Daftar Pemeriksaan Jamaah
-        </h3>
-
-        <p class="mt-1 text-sm text-gray-500">
-            Perbarui status setiap item setelah pemeriksaan dilakukan.
-        </p>
-
+            @if ($preparation->checklists->isNotEmpty())
+                <button
+                    type="submit"
+                    form="bulkChecklistForm"
+                    class="inline-flex items-center justify-center rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-gray-900 transition hover:bg-yellow-500"
+                >
+                    Simpan Semua Perubahan
+                </button>
+            @endif
+        </div>
     </div>
 
+    {{-- Satu form untuk menyimpan seluruh perubahan checklist --}}
+    <form
+        id="bulkChecklistForm"
+        action="{{ route('karyawan.departures.checklists.bulk-update', $preparation) }}"
+        method="POST"
+    >
+        @csrf
+        @method('PUT')
+    </form>
+
     <div class="overflow-x-auto">
-
-        <table class="w-full min-w-[1100px] text-left text-sm">
-
+        <table class="w-full min-w-[950px] text-left text-sm">
             <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
-
                 <tr>
-                    <th class="px-6 py-4">No.</th>
-                    <th class="px-6 py-4">Nama Jamaah</th>
-                    <th class="px-6 py-4">Kategori</th>
-                    <th class="px-6 py-4">Item Pemeriksaan</th>
-                    <th class="px-6 py-4">Status</th>
-                    <th class="px-6 py-4">Petugas</th>
-                    <th class="px-6 py-4">Aksi</th>
+                    <th class="px-4 py-3">No.</th>
+                    <th class="px-4 py-3">Jamaah</th>
+                    <th class="px-4 py-3">Kategori / Item</th>
+                    <th class="px-4 py-3">Status & Catatan</th>
+                    <th class="px-4 py-3">Petugas</th>
+                    <th class="px-4 py-3">Aksi</th>
                 </tr>
-
             </thead>
 
             <tbody class="divide-y divide-gray-100">
-
                 @forelse ($preparation->checklists as $index => $checklist)
-
-                    <tr class="align-top hover:bg-gray-50">
-
-                        {{-- Number --}}
-                        <td class="px-6 py-5 text-gray-500">
+                    <tr class="align-middle hover:bg-gray-50">
+                        <td class="whitespace-nowrap px-4 py-3 text-gray-500">
                             {{ $index + 1 }}
                         </td>
 
-                        {{-- Jamaah --}}
-                        <td class="px-6 py-5">
+                        <td class="px-4 py-3">
+                            <p class="font-semibold text-gray-800">{{ $checklist->jamaah?->name ?? '-' }}</p>
+                        </td>
 
-                            <p class="font-semibold text-gray-800">
-                                {{ $checklist->jamaah?->name ?? '-' }}
+                        <td class="px-4 py-3">
+                            <p class="text-xs font-medium text-gray-500">
+                                {{ $checklistCategories[$checklist->category] ?? ucfirst($checklist->category) }}
                             </p>
-
-                        </td>
-
-                        {{-- Category --}}
-                        <td class="px-6 py-5 text-gray-600">
-                            {{ $checklistCategories[$checklist->category] ?? ucfirst($checklist->category) }}
-                        </td>
-
-                        {{-- Item --}}
-                        <td class="px-6 py-5">
-
-                            <p class="font-medium text-gray-800">
-                                {{ $checklist->item_name }}
-                            </p>
-
-                            <p class="mt-1 text-xs text-gray-400">
-                                {{ $checklist->is_required ? 'Wajib dipenuhi' : 'Opsional' }}
-                            </p>
-
-                        </td>
-
-                        {{-- Status --}}
-                        <td class="px-6 py-5">
-
-                            <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $checklistStatusStyles[$checklist->status] ?? 'bg-gray-100 text-gray-600' }}">
-                                {{ $checklistStatuses[$checklist->status] ?? ucfirst($checklist->status) }}
-                            </span>
-
-                            @if ($checklist->checked_at)
-                                <p class="mt-1 text-xs text-gray-400">
-                                    {{ $checklist->checked_at->format('d M Y, H:i') }}
-                                </p>
-                            @endif
-
-                        </td>
-
-                        {{-- Checker --}}
-                        <td class="px-6 py-5 text-gray-600">
-
-                            {{ $checklist->checker?->name ?? '-' }}
-
-                        </td>
-
-                        {{-- Actions --}}
-                        <td class="px-6 py-5">
-
-                            <div class="w-64 space-y-3">
-
-                                {{-- Update Checklist --}}
-                                <form
-                                    action="{{ route('karyawan.departures.checklists.update', [$preparation, $checklist]) }}"
-                                    method="POST"
-                                    class="space-y-2"
+                            <p class="mt-1 font-medium text-gray-800">{{ $checklist->item_name }}</p>
+                            <label class="mt-2 inline-flex items-center gap-2 text-xs text-gray-600">
+                                <input
+                                    type="hidden"
+                                    form="bulkChecklistForm"
+                                    name="checklists[{{ $checklist->id }}][is_required]"
+                                    value="0"
                                 >
-
-                                    @csrf
-                                    @method('PUT')
-
-                                    <input
-                                        type="hidden"
-                                        name="jamaah_id"
-                                        value="{{ $checklist->jamaah_id }}"
-                                    >
-
-                                    <input
-                                        type="hidden"
-                                        name="category"
-                                        value="{{ $checklist->category }}"
-                                    >
-
-                                    <input
-                                        type="hidden"
-                                        name="item_name"
-                                        value="{{ $checklist->item_name }}"
-                                    >
-
-                                    <input
-                                        type="hidden"
-                                        name="is_required"
-                                        value="0"
-                                    >
-
-                                    <label class="block text-xs font-medium text-gray-600">
-                                        Perbarui Status
-                                    </label>
-
-                                    <select
-                                        name="status"
-                                        required
-                                        class="w-full rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
-                                    >
-
-                                        <option value="belum" @selected($checklist->status === 'belum')>
-                                            Belum
-                                        </option>
-
-                                        <option value="proses" @selected($checklist->status === 'proses')>
-                                            Dalam Proses
-                                        </option>
-
-                                        <option value="selesai" @selected($checklist->status === 'selesai')>
-                                            Selesai
-                                        </option>
-
-                                    </select>
-
-                                    <label class="flex items-center gap-2 text-xs text-gray-600">
-
-                                        <input
-                                            type="checkbox"
-                                            name="is_required"
-                                            value="1"
-                                            @checked($checklist->is_required)
-                                            class="rounded border-gray-300 text-yellow-500 focus:ring-yellow-400"
-                                        >
-
-                                        Wajib dipenuhi
-
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        name="notes"
-                                        value="{{ $checklist->notes }}"
-                                        maxlength="1000"
-                                        placeholder="Catatan pemeriksaan"
-                                        class="w-full rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
-                                    >
-
-                                    <button
-                                        type="submit"
-                                        class="w-full rounded-lg bg-gray-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-gray-700"
-                                    >
-                                        Simpan Perubahan
-                                    </button>
-
-                                </form>
-
-                                {{-- Delete Checklist --}}
-                                <form
-                                    action="{{ route('karyawan.departures.checklists.destroy', [$preparation, $checklist]) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Apakah Anda yakin ingin menghapus item checklist ini?')"
+                                <input
+                                    type="checkbox"
+                                    form="bulkChecklistForm"
+                                    name="checklists[{{ $checklist->id }}][is_required]"
+                                    value="1"
+                                    @checked($checklist->is_required)
+                                    class="rounded border-gray-300 text-yellow-500 focus:ring-yellow-400"
                                 >
+                                Wajib dipenuhi
+                            </label>
+                        </td>
 
-                                    @csrf
-                                    @method('DELETE')
+                        <td class="px-4 py-3">
+                            <div class="flex flex-col gap-2">
+                                <select
+                                    form="bulkChecklistForm"
+                                    name="checklists[{{ $checklist->id }}][status]"
+                                    required
+                                    class="w-40 rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
+                                >
+                                    <option value="belum" @selected($checklist->status === 'belum')>Belum</option>
+                                    <option value="proses" @selected($checklist->status === 'proses')>Dalam Proses</option>
+                                    <option value="selesai" @selected($checklist->status === 'selesai')>Selesai</option>
+                                </select>
 
-                                    <button
-                                        type="submit"
-                                        class="w-full rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
-                                    >
-                                        Hapus Checklist
-                                    </button>
-
-                                </form>
-
+                                <input
+                                    type="text"
+                                    form="bulkChecklistForm"
+                                    name="checklists[{{ $checklist->id }}][notes]"
+                                    value="{{ $checklist->notes }}"
+                                    maxlength="1000"
+                                    placeholder="Catatan (opsional)"
+                                    class="w-48 rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
+                                >
+                                @if ($checklist->checked_at)
+                                    <span class="text-xs text-gray-400">{{ $checklist->checked_at->format('d M Y, H:i') }}</span>
+                                @endif
                             </div>
-
                         </td>
 
-                    </tr>
+                        <td class="px-4 py-3 text-xs text-gray-600">
+                            {{ $checklist->checker?->name ?? '-' }}
+                        </td>
 
+                        <td class="px-4 py-3">
+                            <form
+                                action="{{ route('karyawan.departures.checklists.destroy', [$preparation, $checklist]) }}"
+                                method="POST"
+                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus item checklist ini?')"
+                            >
+                                @csrf
+                                @method('DELETE')
+                                <button
+                                    type="submit"
+                                    class="rounded-lg border border-red-200 px-3 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+                                >
+                                    Hapus
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
                 @empty
-
                     <tr>
-
-                        <td colspan="7" class="px-6 py-14 text-center">
-
-                            <p class="font-semibold text-gray-700">
-                                Belum ada checklist kesiapan jamaah.
-                            </p>
-
-                            <p class="mt-1 text-sm text-gray-400">
-                                Tambahkan item pemeriksaan melalui formulir di atas.
-                            </p>
-
+                        <td colspan="6" class="px-4 py-10 text-center">
+                            <p class="font-semibold text-gray-700">Belum ada checklist kesiapan jamaah.</p>
+                            <p class="mt-1 text-xs text-gray-400">Tambahkan item pemeriksaan melalui formulir di atas.</p>
                         </td>
-
                     </tr>
-
                 @endforelse
-
             </tbody>
-
         </table>
-
     </div>
 
     {{-- Footer --}}
-    <div class="border-t border-gray-200 px-6 py-4">
+    <div class="border-t border-gray-200 px-4 py-3">
 
         <p class="text-xs text-gray-500">
             Checklist mencatat pemeriksaan setiap jamaah. Item wajib harus diselesaikan sebelum proses final checking dinyatakan lengkap.

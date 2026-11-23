@@ -201,6 +201,65 @@ class DepartureChecklistController extends Controller
         );
     }
 
+    public function updateBulk(
+        Request $request,
+        DeparturePreparation $preparation
+    ) {
+        $validated = $request->validate([
+            'checklists' => [
+                'required',
+                'array',
+            ],
+            'checklists.*.status' => [
+                'required',
+                Rule::in(['belum', 'proses', 'selesai']),
+            ],
+            'checklists.*.is_required' => [
+                'required',
+                'boolean',
+            ],
+            'checklists.*.notes' => [
+                'nullable',
+                'string',
+                'max:1000',
+            ],
+        ]);
+
+        DB::transaction(function () use ($preparation, $validated) {
+            $lockedPreparation = DeparturePreparation::whereKey(
+                $preparation->id
+            )
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            foreach ($validated['checklists'] as $checklistId => $data) {
+                $checklist = $lockedPreparation->checklists()
+                    ->whereKey($checklistId)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                $status = $data['status'];
+
+                $checklist->update([
+                    'status' => $status,
+                    'is_required' => $data['is_required'],
+                    'notes' => $data['notes'] ?? null,
+                    'checked_by' => $status === 'selesai'
+                        ? auth()->id()
+                        : null,
+                    'checked_at' => $status === 'selesai'
+                        ? ($checklist->checked_at ?? now())
+                        : null,
+                ]);
+            }
+        });
+
+        return back()->with(
+            'success',
+            'Seluruh perubahan checklist berhasil disimpan.'
+        );
+    }
+
     public function update(
         Request $request,
         DeparturePreparation $preparation,

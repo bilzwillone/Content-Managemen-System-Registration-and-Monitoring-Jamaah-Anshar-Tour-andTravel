@@ -13,14 +13,6 @@
 
     <main class="min-w-0 flex-1 p-5 lg:p-8">
         <div class="mx-auto max-w-7xl space-y-7">
-            <header class="rounded-2xl bg-[#171717] p-7 text-white shadow-sm">
-                <p class="text-sm font-semibold text-[#FDD52E]">MUTHAWIF AREA</p>
-                <h1 class="mt-3 text-2xl font-bold md:text-3xl">Dashboard Muthawif</h1>
-                <p class="mt-2 text-sm leading-6 text-gray-300">
-                    Ringkasan kelompok dan jadwal perjalanan yang menjadi tanggung jawab Anda.
-                </p>
-            </header>
-
             @if (session('success'))
                 <div class="rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-700">
                     {{ session('success') }}
