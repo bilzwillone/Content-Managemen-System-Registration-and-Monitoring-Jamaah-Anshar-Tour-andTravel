@@ -17,10 +17,10 @@ class HomeSectionSeeder extends Seeder
                 'section_type' => 'about',
             ],
             [
-                'title' => 'Tentang Ansar Travel',
+                'title' => 'Tentang Anshar Travel',
                 'subtitle' => 'Mitra Perjalanan Ibadah Anda',
                 'content' => [
-                    'description' => 'Ansar Travel hadir untuk membantu jamaah mewujudkan perjalanan ibadah umroh dengan pelayanan yang profesional, nyaman, dan terpercaya.',
+                    'description' => 'Anshar Travel hadir untuk membantu jamaah mewujudkan perjalanan ibadah umroh dengan pelayanan yang profesional, nyaman, dan terpercaya.',
                     'description_2' => 'Kami berkomitmen memberikan pendampingan kepada jamaah sejak persiapan keberangkatan hingga pelaksanaan ibadah di Tanah Suci.',
                 ],
                 'image_path' => null,

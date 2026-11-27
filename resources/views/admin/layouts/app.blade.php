@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@yield('title', 'Dashboard Admin') - Ansar Travel</title>
+    <title>@yield('title', 'Dashboard Admin') - Anshar Travel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -23,14 +23,14 @@
                 <div class="flex items-center gap-3">
 
                     <img
-                        src="{{ asset('images/ansar-travel-logo.png') }}"
-                        alt="Logo Ansar Travel"
+                        src="{{ asset('images/Anshar-travel-logo.png') }}"
+                        alt="Logo Anshar Travel"
                         class="h-14 w-14 shrink-0 object-contain"
                     >
 
                     <div class="min-w-0">
                         <h1 class="text-base font-bold leading-tight text-[#FDD52E]">
-                            ANSAR TRAVEL
+                            ANSHAR TRAVEL
                         </h1>
 
                         <p class="mt-1 text-xs font-medium text-gray-400">

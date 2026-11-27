@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title }} - Ansar Travel</title>
+    <title>{{ $title }} - Anshar Travel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -18,7 +18,7 @@
             </h1>
 
             <p class="mb-6 text-gray-600">
-                Selamat datang di Sistem Monitoring Jamaah Umroh Ansar Travel.
+                Selamat datang di Sistem Monitoring Jamaah Umroh Anshar Travel.
             </p>
 
             <form method="POST" action="{{ route('logout') }}">

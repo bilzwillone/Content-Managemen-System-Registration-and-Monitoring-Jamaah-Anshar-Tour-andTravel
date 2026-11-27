@@ -93,7 +93,7 @@
                                 </option>
 
                                 <option value="why_choose_us" {{ old('section_type') === 'why_choose_us' ? 'selected' : '' }}>
-                                    Mengapa Memilih Ansar Travel?
+                                    Mengapa Memilih Anshar Travel?
                                 </option>
 
                                 <option value="services" {{ old('section_type') === 'services' ? 'selected' : '' }}>
@@ -576,7 +576,7 @@
                                 <div class="mt-4">
                                     <label class="mb-2 block text-sm font-semibold text-gray-700">Isi Testimoni <span class="text-red-500">*</span></label>
                                     <textarea name="testimonials[{{ $index }}][message]" rows="4" required
-                                              placeholder="Tuliskan pengalaman jamaah selama menggunakan layanan Ansar Travel..."
+                                              placeholder="Tuliskan pengalaman jamaah selama menggunakan layanan Anshar Travel..."
                                               class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">{{ $testimonial['message'] ?? '' }}</textarea>
                                 </div>
 
@@ -662,7 +662,7 @@
                 <div id="contact-container" class="hidden overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm lg:col-span-2">
                     <div class="border-b border-gray-100 px-6 py-4">
                         <h2 class="font-semibold text-gray-800">Informasi Kontak Perusahaan</h2>
-                        <p class="mt-1 text-xs text-gray-500">Masukkan saluran komunikasi resmi Ansar Travel. Kolom yang tidak digunakan boleh dikosongkan.</p>
+                        <p class="mt-1 text-xs text-gray-500">Masukkan saluran komunikasi resmi Anshar Travel. Kolom yang tidak digunakan boleh dikosongkan.</p>
                     </div>
                     <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
                         <div>
@@ -678,7 +678,7 @@
                         </div>
                         <div>
                             <label for="contact_email" class="mb-2 block text-sm font-semibold text-gray-700">Email</label>
-                            <input type="email" id="contact_email" name="contact[email]" value="{{ old('contact.email') }}" placeholder="Contoh: info@ansartravel.co.id" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">
+                            <input type="email" id="contact_email" name="contact[email]" value="{{ old('contact.email') }}" placeholder="Contoh: info@anshartravel.co.id" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">
                             @error('contact.email') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div>
@@ -688,7 +688,7 @@
                         </div>
                         <div class="md:col-span-2">
                             <label for="contact_address" class="mb-2 block text-sm font-semibold text-gray-700">Alamat Kantor</label>
-                            <textarea id="contact_address" name="contact[address]" rows="3" placeholder="Masukkan alamat lengkap kantor Ansar Travel" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">{{ old('contact.address') }}</textarea>
+                            <textarea id="contact_address" name="contact[address]" rows="3" placeholder="Masukkan alamat lengkap kantor Anshar Travel" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">{{ old('contact.address') }}</textarea>
                             @error('contact.address') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div class="md:col-span-2">
@@ -698,7 +698,7 @@
                         </div>
                         <div>
                             <label for="contact_website" class="mb-2 block text-sm font-semibold text-gray-700">Website Perusahaan</label>
-                            <input type="url" id="contact_website" name="contact[website]" value="{{ old('contact.website') }}" placeholder="https://www.ansartravel.co.id" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">
+                            <input type="url" id="contact_website" name="contact[website]" value="{{ old('contact.website') }}" placeholder="https://www.Anshartravel.co.id" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">
                             @error('contact.website') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                         <div>
@@ -879,24 +879,24 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isWhyChooseUs) {
             cardsHeading.textContent = 'Daftar Keunggulan';
             cardsDescription.textContent =
-                'Tambahkan alasan jamaah memilih Ansar Travel.';
+                'Tambahkan alasan jamaah memilih Anshar Travel.';
         } else if (type === 'services') {
             cardsHeading.textContent = 'Daftar Layanan';
             cardsDescription.textContent =
-                'Tambahkan layanan yang disediakan Ansar Travel.';
+                'Tambahkan layanan yang disediakan Anshar Travel.';
         }
 
         // Petunjuk berdasarkan tipe.
         const helpTexts = {
             hero: 'Hero merupakan banner utama. Isi judul, deskripsi, gambar latar, dan tombol ajakan.',
-            statistics: 'Statistik menampilkan angka pencapaian Ansar Travel seperti jumlah jamaah dan pengalaman.',
+            statistics: 'Statistik menampilkan angka pencapaian Anshar Travel seperti jumlah jamaah dan pengalaman.',
             about: 'Tentang Kami digunakan untuk memperkenalkan perusahaan melalui judul, deskripsi, dan gambar.',
-            why_choose_us: 'Tambahkan beberapa keunggulan yang menjelaskan alasan jamaah memilih Ansar Travel.',
-            services: 'Tambahkan kartu layanan yang disediakan oleh Ansar Travel.',
+            why_choose_us: 'Tambahkan beberapa keunggulan yang menjelaskan alasan jamaah memilih Anshar Travel.',
+            services: 'Tambahkan kartu layanan yang disediakan oleh Anshar Travel.',
             packages: 'Section ini nantinya akan menampilkan data paket dari Manajemen Paket Umroh.',
             testimonials: 'Tambahkan beberapa testimoni jamaah. Setiap testimoni dapat memiliki nama, asal, rating bintang, komentar, dan foto.',
             gallery: 'Tambahkan beberapa foto kegiatan, dokumentasi perjalanan, hotel, dan aktivitas jamaah. Setiap foto dapat memiliki keterangan dan urutan sendiri.',
-            contact: 'Atur WhatsApp, telepon, email, alamat, jam operasional, Google Maps, website, dan media sosial Ansar Travel.'
+            contact: 'Atur WhatsApp, telepon, email, alamat, jam operasional, Google Maps, website, dan media sosial Anshar Travel.'
         };
 
         sectionHelp.textContent =

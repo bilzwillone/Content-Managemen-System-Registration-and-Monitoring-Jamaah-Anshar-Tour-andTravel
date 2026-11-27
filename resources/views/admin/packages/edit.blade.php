@@ -24,7 +24,7 @@
         </h1>
 
         <p class="mt-1 text-sm text-gray-500">
-            Perbarui informasi paket perjalanan umroh Ansar Travel.
+            Perbarui informasi paket perjalanan umroh Anshar Travel.
         </p>
     </div>
 

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Page;
+use App\Models\PageSection;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -36,7 +37,28 @@ class AppServiceProvider extends ServiceProvider
                 ->orderBy('id')
                 ->get();
 
-            $view->with('navbarPages', $navbarPages);
+            // Nomor WhatsApp navbar mengikuti Section Kontak pada halaman /kontak.
+            $contactSection = PageSection::query()
+                ->where('section_type', 'contact')
+                ->where('status', 'published')
+                ->where('is_visible', true)
+                ->whereHas('page', function ($query) {
+                    $query->where('slug', 'kontak')
+                        ->where('is_published', true);
+                })
+                ->orderBy('sort_order')
+                ->first();
+
+            $navbarWhatsapp = preg_replace(
+                '/\D+/',
+                '',
+                (string) data_get($contactSection?->content, 'contact.whatsapp', '')
+            );
+
+            $view->with([
+                'navbarPages' => $navbarPages,
+                'navbarWhatsapp' => $navbarWhatsapp,
+            ]);
 
         });
     }

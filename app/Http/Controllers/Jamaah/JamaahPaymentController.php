@@ -55,7 +55,7 @@ class JamaahPaymentController extends Controller
 
             if ($bill === null) {
                 throw ValidationException::withMessages([
-                    'amount' => 'Tagihan perjalanan belum ditentukan oleh Ansar Travel.'
+                    'amount' => 'Tagihan perjalanan belum ditentukan oleh Anshar Travel.'
                 ]);
             }
 
@@ -184,7 +184,7 @@ class JamaahPaymentController extends Controller
                  * PENGATURAN REDIRECT MIDTRANS
                  *
                  * Mengarahkan jamaah kembali ke halaman
-                 * pembayaran Ansar Travel.
+                 * pembayaran Anshar Travel.
                  */
                 'callbacks' => [
                     'finish' => $paymentReturnUrl,

@@ -252,7 +252,7 @@
                                 name="nav_order"
                                 id="nav_order"
                                 value="{{ old('nav_order') }}"
-                                min="0"
+                                min="1"
                                 placeholder="Otomatis"
                                 class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100"
                             >

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Persiapan Keberangkatan - Ansar Travel</title>
+    <title>Persiapan Keberangkatan - Anshar Travel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -32,7 +32,7 @@
                         </h1>
 
                         <p class="mt-1 text-sm text-gray-500">
-                            Kelola dan pantau kesiapan perjalanan jamaah Ansar Travel.
+                            Kelola dan pantau kesiapan perjalanan jamaah Anshar Travel.
                         </p>
                     </div>
 

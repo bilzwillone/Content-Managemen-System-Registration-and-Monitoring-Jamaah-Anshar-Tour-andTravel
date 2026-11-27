@@ -184,8 +184,8 @@
     <div class="shrink-0 border-b border-white/10 px-5 py-5">
         <div class="flex items-center gap-3">
             <img
-                src="{{ asset('images/ansar-travel-logo.png') }}"
-                alt="Logo Ansar Travel"
+                src="{{ asset('images/Anshar-travel-logo.png') }}"
+                alt="Logo Anshar Travel"
                 class="h-11 w-11 object-contain"
             >
 

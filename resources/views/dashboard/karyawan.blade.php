@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Dashboard Karyawan - Ansar Travel</title>
+    <title>Dashboard Karyawan - Anshar Travel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -528,7 +528,7 @@
 
                 {{-- FOOTER --}}
                 <footer class="border-t border-gray-200 pt-5 text-center text-xs text-gray-400">
-                    &copy; {{ date('Y') }} Ansar Travel Management System.
+                    &copy; {{ date('Y') }} Anshar Travel Management System.
                 </footer>
 
             </div>

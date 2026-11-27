@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Paket Umroh - Ansar Travel</title>
+    <title>Paket Umroh - Anshar Travel</title>
 
-    <meta name="description" content="Temukan berbagai pilihan paket perjalanan umroh bersama Ansar Travel.">
+    <meta name="description" content="Temukan berbagai pilihan paket perjalanan umroh bersama Anshar Travel.">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -36,7 +36,7 @@
 
                     {{-- LABEL --}}
                     <span class="inline-flex items-center rounded-full border border-amber-400/50 bg-gray-950/40 px-5 py-2 text-xs font-bold tracking-wide text-amber-400 md:text-sm">
-                        Pilihan Perjalanan Ansar Travel
+                        Pilihan Perjalanan Anshar Travel
                     </span>
 
                     {{-- TITLE --}}
@@ -47,7 +47,7 @@
 
                     {{-- DESCRIPTION --}}
                     <p class="mt-6 max-w-xl text-sm leading-7 text-gray-200 sm:text-base sm:leading-8">
-                        Jelajahi pilihan paket perjalanan umrah bersama Ansar Travel.
+                        Jelajahi pilihan paket perjalanan umrah bersama Anshar Travel.
                         Temukan informasi fasilitas, durasi perjalanan, dan jadwal
                         keberangkatan untuk mempersiapkan ibadah Anda menuju Tanah Suci.
                     </p>
@@ -91,7 +91,7 @@
                     </h2>
 
                     <p class="mt-3 text-sm leading-7 text-gray-600">
-                        Berikut pilihan paket umroh yang tersedia di Ansar Travel.
+                        Berikut pilihan paket umroh yang tersedia di Anshar Travel.
                     </p>
                 </div>
 
@@ -135,7 +135,7 @@
                                     </h3>
 
                                     <p class="mt-3 line-clamp-3 min-h-[72px] text-sm leading-7 text-gray-600">
-                                        {{ $package->description ?: 'Informasi perjalanan umroh bersama Ansar Travel.' }}
+                                        {{ $package->description ?: 'Informasi perjalanan umroh bersama Anshar Travel.' }}
                                     </p>
 
                                     {{-- DETAIL --}}
@@ -246,7 +246,7 @@
 
                         <p class="mx-auto mt-2 max-w-md text-sm leading-7 text-gray-500">
                             Saat ini belum ada paket perjalanan yang tersedia.
-                            Silakan hubungi tim Ansar Travel untuk informasi lebih lanjut.
+                            Silakan hubungi tim Anshar Travel untuk informasi lebih lanjut.
                         </p>
 
                         <a
@@ -273,8 +273,8 @@
             <div>
                 <div class="flex items-center gap-3">
                     <img
-                        src="{{ asset('images/ansar-travel-logo.png') }}"
-                        alt="Logo Ansar Travel"
+                        src="{{ asset('images/Anshar-travel-logo.png') }}"
+                        alt="Logo Anshar Travel"
                         class="h-12 w-12 object-contain brightness-0 invert"
                     >
 
@@ -285,7 +285,7 @@
 
                 <p class="mt-5 max-w-sm text-sm leading-7 text-gray-400">
                     Mitra perjalanan ibadah Anda. Temukan informasi paket perjalanan
-                    bersama Ansar Travel.
+                    bersama Anshar Travel.
                 </p>
             </div>
 
@@ -307,7 +307,7 @@
 
                 <p class="mt-5 text-sm leading-7 text-gray-400">
                     Untuk informasi lebih lanjut mengenai paket perjalanan ibadah,
-                    silakan hubungi tim Ansar Travel.
+                    silakan hubungi tim Anshar Travel.
                 </p>
 
                 <a
@@ -321,7 +321,7 @@
         </div>
 
         <div class="border-t border-white/10 px-5 py-6 text-center text-sm text-gray-500">
-            &copy; {{ date('Y') }} Ansar Travel. Seluruh hak cipta dilindungi.
+            &copy; {{ date('Y') }} Anshar Travel. Seluruh hak cipta dilindungi.
         </div>
 
     </footer>

@@ -40,7 +40,7 @@ class PageController extends Controller
             'description' => ['nullable', 'string'],
             'is_published' => ['nullable', 'boolean'],
             'show_in_navbar' => ['nullable', 'boolean'],
-            'nav_order' => ['nullable', 'integer', 'min:0'],
+            'nav_order' => ['nullable', 'integer', 'min:1'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
         ]);
@@ -62,11 +62,24 @@ class PageController extends Controller
         $validated['slug'] = $slug;
         $validated['is_published'] = $request->boolean('is_published');
         $validated['show_in_navbar'] = $request->boolean('show_in_navbar');
-        $validated['nav_order'] = $request->filled('nav_order')
-            ? (int) $validated['nav_order']
-            : ((Page::max('nav_order') ?? 0) + 1);
 
-        Page::create($validated);
+        // Urutan navbar menggunakan posisi mulai dari 1.
+        // Jika tidak diisi, halaman baru diletakkan paling akhir.
+        $requestedNavOrder = $validated['show_in_navbar']
+            ? ($request->filled('nav_order')
+                ? max(1, (int) $validated['nav_order'])
+                : Page::where('show_in_navbar', true)->count() + 1)
+            : ($request->filled('nav_order') ? (int) $validated['nav_order'] : 0);
+
+        $validated['nav_order'] = $requestedNavOrder;
+
+        DB::transaction(function () use ($validated, $requestedNavOrder) {
+            $newPage = Page::create($validated);
+
+            if ($newPage->show_in_navbar) {
+                $this->syncNavbarOrder($newPage, $requestedNavOrder);
+            }
+        });
 
         return redirect()
             ->route('admin.pages.index')
@@ -86,7 +99,7 @@ class PageController extends Controller
             'description' => ['nullable', 'string'],
             'is_published' => ['nullable', 'boolean'],
             'show_in_navbar' => ['nullable', 'boolean'],
-            'nav_order' => ['nullable', 'integer', 'min:0'],
+            'nav_order' => ['nullable', 'integer', 'min:1'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
         ]);
@@ -112,15 +125,72 @@ class PageController extends Controller
         $validated['slug'] = $slug;
         $validated['is_published'] = $request->boolean('is_published');
         $validated['show_in_navbar'] = $request->boolean('show_in_navbar');
-        $validated['nav_order'] = $request->filled('nav_order')
-            ? (int) $validated['nav_order']
-            : $page->nav_order;
 
-        $page->update($validated);
+        // Pertahankan posisi lama jika kolom tidak diisi. Jika nilai lama masih 0
+        // (data sebelum pengaturan urutan dinormalisasi), letakkan halaman di akhir.
+        $defaultNavOrder = $page->show_in_navbar
+            ? max(1, (int) $page->nav_order)
+            : Page::where('show_in_navbar', true)->count() + 1;
+
+        $requestedNavOrder = $request->filled('nav_order')
+            ? max(1, (int) $validated['nav_order'])
+            : $defaultNavOrder;
+
+        $validated['nav_order'] = $requestedNavOrder;
+
+        DB::transaction(function () use ($page, $validated, $requestedNavOrder) {
+            $page->update($validated);
+
+            // Pindahkan halaman ke posisi yang diminta dan rapikan posisi halaman lain.
+            // Jika halaman disembunyikan dari navbar, halaman tersebut dikeluarkan
+            // dari urutan dan seluruh posisi lainnya dirapatkan kembali.
+            $this->syncNavbarOrder(
+                $page,
+                $page->show_in_navbar ? $requestedNavOrder : null
+            );
+        });
 
         return redirect()
             ->route('admin.pages.index')
             ->with('success', 'Halaman website berhasil diperbarui.');
+    }
+
+    /**
+     * Menyusun ulang posisi halaman yang ditampilkan pada navbar.
+     *
+     * Halaman yang sudah ada diurutkan berdasarkan posisi saat ini, lalu ID
+     * sebagai urutan cadangan untuk data lama yang masih bernilai 0 atau sama.
+     * Jika $movingPage diberikan dan ditampilkan di navbar, halaman tersebut
+     * disisipkan ke posisi $targetPosition. Semua posisi kemudian dinormalkan
+     * menjadi 1, 2, 3, dan seterusnya.
+     */
+    private function syncNavbarOrder(?Page $movingPage = null, ?int $targetPosition = null): void
+    {
+        $query = Page::query()
+            ->where('show_in_navbar', true);
+
+        if ($movingPage) {
+            $query->where('id', '!=', $movingPage->id);
+        }
+
+        $pageIds = $query
+            ->orderBy('nav_order')
+            ->orderBy('id')
+            ->pluck('id')
+            ->all();
+
+        if ($movingPage && $movingPage->show_in_navbar) {
+            $position = max(1, $targetPosition ?? (count($pageIds) + 1));
+            $position = min($position, count($pageIds) + 1);
+
+            array_splice($pageIds, $position - 1, 0, [$movingPage->id]);
+        }
+
+        foreach ($pageIds as $index => $pageId) {
+            Page::query()
+                ->whereKey($pageId)
+                ->update(['nav_order' => $index + 1]);
+        }
     }
 
     // =========================================================
@@ -743,6 +813,9 @@ class PageController extends Controller
             $page->delete();
 
         });
+
+        // Rapikan posisi navbar setelah halaman dihapus.
+        $this->syncNavbarOrder();
 
         // Hapus file gambar setelah penghapusan database berhasil.
         foreach (array_unique($filesToDelete) as $filePath) {

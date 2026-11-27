@@ -1,8 +1,12 @@
 
-{{-- NAVBAR PUBLIK ANSAR TRAVEL --}}
+{{-- NAVBAR PUBLIK Anshar TRAVEL --}}
 
 @php
     $hasPackagesPage = $navbarPages->contains('slug', 'paket-umroh');
+    $consultationMessage = rawurlencode('Assalamu’alaikum, saya ingin berkonsultasi mengenai paket dan layanan Anshar Travel.');
+    $consultationUrl = !empty($navbarWhatsapp)
+        ? 'https://wa.me/' . $navbarWhatsapp . '?text=' . $consultationMessage
+        : url('/kontak');
 @endphp
 
 <header class="sticky top-0 z-50 border-b border-gray-100 bg-white">
@@ -12,9 +16,9 @@
         {{-- LOGO --}}
         <a href="/" class="flex items-center gap-3">
             <img
-                src="{{ asset('images/ansar-travel-logo.png') }}"
-                alt="Logo Ansar Travel"
-                class="h-12 w-12 object-contain"
+                src="{{ asset('images/Anshar-travel-logo.png') }}"
+                alt="Logo Anshar Travel"
+                class="h-14 w-14 shrink-0 object-contain"
             >
 
             <div>
@@ -68,7 +72,9 @@
 
         {{-- TOMBOL KONSULTASI DESKTOP --}}
         <a
-            href="/kontak"
+            href="{{ $consultationUrl }}"
+            target="_blank"
+            rel="noopener noreferrer"
             class="hidden rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-gray-900 transition hover:bg-amber-500 lg:inline-block"
         >
             Konsultasi
@@ -142,7 +148,9 @@
             @endforeach
 
             <a
-                href="/kontak"
+                href="{{ $consultationUrl }}"
+                target="_blank"
+                rel="noopener noreferrer"
                 class="mt-2 rounded-lg bg-amber-400 px-4 py-3 text-center font-bold text-gray-900 hover:bg-amber-500"
             >
                 Konsultasi

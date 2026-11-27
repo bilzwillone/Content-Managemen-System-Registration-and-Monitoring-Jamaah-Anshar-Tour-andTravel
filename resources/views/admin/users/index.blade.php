@@ -62,7 +62,7 @@
             </h1>
 
             <p class="mt-1 text-sm text-gray-500">
-                Kelola akun dan hak akses pengguna Ansar Travel.
+                Kelola akun dan hak akses pengguna Anshar Travel.
             </p>
         </div>
 

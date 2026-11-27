@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Data Jamaah - Ansar Travel</title>
+    <title>Data Jamaah - Anshar Travel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -26,7 +26,7 @@
                     </h2>
 
                     <p class="mt-1 text-sm text-gray-500">
-                        Kelola data jamaah yang telah terdaftar di Ansar Travel.
+                        Kelola data jamaah yang telah terdaftar di Anshar Travel.
                     </p>
                 </section>
 
@@ -261,7 +261,7 @@
 
                 <!-- FOOTER -->
                 <footer class="border-t border-gray-200 pt-5 text-center text-xs text-gray-400">
-                    &copy; {{ date('Y') }} Ansar Travel.
+                    &copy; {{ date('Y') }} Anshar Travel.
                 </footer>
 
             </div>

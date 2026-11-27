@@ -15,7 +15,7 @@
             </h1>
 
             <p class="mt-1 text-sm text-gray-500">
-                Kelola informasi dan daftar paket perjalanan umroh Ansar Travel.
+                Kelola informasi dan daftar paket perjalanan umroh Anshar Travel.
             </p>
         </div>
 

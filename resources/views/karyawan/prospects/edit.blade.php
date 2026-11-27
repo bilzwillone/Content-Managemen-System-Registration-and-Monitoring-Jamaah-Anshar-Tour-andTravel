@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Calon Jamaah - Ansar Travel</title>
+    <title>Edit Calon Jamaah - Anshar Travel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -20,14 +20,14 @@
             <div class="shrink-0 border-b border-white/10 px-5 py-5">
                 <div class="flex items-center gap-3">
                     <img
-                        src="{{ asset('images/ansar-travel-logo.png') }}"
-                        alt="Logo Ansar Travel"
+                        src="{{ asset('images/Anshar-travel-logo.png') }}"
+                        alt="Logo Anshar Travel"
                         class="h-11 w-11 object-contain"
                     >
 
                     <div>
                         <h1 class="text-sm font-bold text-[#FDD52E]">
-                            ANSAR TRAVEL
+                            Anshar TRAVEL
                         </h1>
                         <p class="mt-1 text-xs text-gray-400">
                             Management System
@@ -420,7 +420,7 @@
 
 
                 <footer class="border-t border-gray-200 pt-5 text-center text-xs text-gray-400">
-                    &copy; {{ date('Y') }} Ansar Travel.
+                    &copy; {{ date('Y') }} Anshar Travel.
                 </footer>
 
             </div>

@@ -19,7 +19,7 @@
         </h1>
 
         <p class="mt-2 text-sm text-gray-500">
-            Masukkan informasi perjalanan umroh atau tour bersama Ansar Travel.
+            Masukkan informasi perjalanan umroh atau tour bersama Anshar Travel.
         </p>
     </div>
 

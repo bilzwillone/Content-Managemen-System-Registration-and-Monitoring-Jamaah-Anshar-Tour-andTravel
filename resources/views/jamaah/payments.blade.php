@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Pembayaran Saya - Ansar Travel</title>
+    <title>Pembayaran Saya - Anshar Travel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gray-50 font-sans antialiased">
@@ -40,7 +40,7 @@
             </section>
 
             @if (!$billIsSet)
-                <section class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">Tagihan perjalanan Anda belum ditentukan. Silakan hubungi Karyawan Ansar Travel.</section>
+                <section class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">Tagihan perjalanan Anda belum ditentukan. Silakan hubungi Karyawan Anshar Travel.</section>
             @elseif ($remainingBill > 0 && $pendingPayment)
                 <section class="rounded-xl border border-amber-200 bg-amber-50 p-4">
                     <h2 class="text-sm font-semibold text-amber-900">Ada transaksi yang menunggu pembayaran</h2>
@@ -105,7 +105,7 @@
                 </div>
                 @if ($payments->hasPages())<div class="border-t border-gray-200 px-5 py-4">{{ $payments->links() }}</div>@endif
             </section>
-            <p class="text-xs text-gray-500">Status pembayaran online diperbarui setelah notifikasi Midtrans diverifikasi oleh server Ansar Travel. Pembayaran langsung akan dicatat oleh Karyawan.</p>
+            <p class="text-xs text-gray-500">Status pembayaran online diperbarui setelah notifikasi Midtrans diverifikasi oleh server Anshar Travel. Pembayaran langsung akan dicatat oleh Karyawan.</p>
         </div>
     </main>
 </div>

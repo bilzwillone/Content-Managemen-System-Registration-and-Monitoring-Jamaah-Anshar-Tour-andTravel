@@ -10,14 +10,14 @@
                 {{-- LOGO --}}
                 <a href="{{ url('/') }}" class="flex w-fit items-center gap-3">
                     <img
-                        src="{{ asset('images/ansar-travel-logo.png') }}"
-                        alt="Ansar Travel"
+                        src="{{ asset('images/Anshar-travel-logo.png') }}"
+                        alt="Anshar Travel"
                         class="h-11 w-auto object-contain"
                     >
 
                     <div>
                         <p class="text-base font-bold tracking-wide text-[#171717]">
-                            ANSAR TRAVEL
+                            Anshar TRAVEL
                         </p>
                         <p class="text-[10px] tracking-[0.18em] text-gray-500">
                             MANAGEMENT SYSTEM
@@ -126,7 +126,7 @@
 
                 {{-- FOOTER --}}
                 <p class="text-xs text-gray-400">
-                    © {{ date('Y') }} Ansar Travel. All rights reserved.
+                    © {{ date('Y') }} Anshar Travel. All rights reserved.
                 </p>
 
             </section>

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ $page->meta_title ?: $page->title . ' - Ansar Travel' }}</title>
+    <title>{{ $page->meta_title ?: $page->title . ' - Anshar Travel' }}</title>
 
     @if ($page->meta_description)
         <meta name="description" content="{{ $page->meta_description }}">
@@ -45,7 +45,7 @@
                     <div class="relative z-10 mx-auto w-full max-w-7xl px-5 py-28 lg:px-8 lg:py-36">
                         <div class="max-w-2xl">
                             <span class="mb-6 inline-block rounded-full border border-amber-300/50 bg-black/20 px-5 py-2 text-sm font-semibold text-amber-300 backdrop-blur-sm">
-                                {{ $section->subtitle ?: 'Ansar Travel' }}
+                                {{ $section->subtitle ?: 'Anshar Travel' }}
                             </span>
 
                             <h1 class="text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl">
@@ -125,7 +125,7 @@
 
                         <div class="max-w-2xl {{ !$section->image_path ? 'md:col-span-2 md:mx-auto md:text-center' : '' }}">
                             <span class="text-sm font-bold uppercase tracking-widest text-amber-600">
-                                {{ $section->subtitle ?: 'Tentang Ansar Travel' }}
+                                {{ $section->subtitle ?: 'Tentang Anshar Travel' }}
                             </span>
 
                             <h2 class="mt-4 text-3xl font-extrabold leading-tight text-gray-900 md:text-4xl">
@@ -155,11 +155,11 @@
                     <div class="mx-auto max-w-7xl">
                         <div class="mx-auto mb-14 max-w-3xl text-center">
                             <span class="text-sm font-bold uppercase tracking-widest text-amber-600">
-                                {{ $section->subtitle ?: 'Alasan Jamaah Memilih Ansar Travel' }}
+                                {{ $section->subtitle ?: 'Alasan Jamaah Memilih Anshar Travel' }}
                             </span>
 
                             <h2 class="mt-4 text-3xl font-extrabold leading-tight text-gray-900 md:text-4xl">
-                                {{ $section->title ?: 'Mengapa Memilih Ansar Travel?' }}
+                                {{ $section->title ?: 'Mengapa Memilih Anhsar Travel?' }}
                             </h2>
 
                             @if (data_get($reasonContent, 'description'))
@@ -180,7 +180,7 @@
                                         @endif
 
                                         <h3 class="text-lg font-bold text-gray-900">
-                                            {{ $card['title'] ?? 'Keunggulan Ansar Travel' }}
+                                            {{ $card['title'] ?? 'Keunggulan Anshar Travel' }}
                                         </h3>
 
                                         <p class="mt-3 text-sm leading-7 text-gray-600">
@@ -210,7 +210,7 @@
                     <div class="mx-auto max-w-7xl">
                         <div class="mx-auto mb-14 max-w-3xl text-center">
                             <span class="text-sm font-bold uppercase tracking-widest text-amber-600">
-                                {{ $section->subtitle ?: 'Layanan Ansar Travel' }}
+                                {{ $section->subtitle ?: 'Layanan Anshar Travel' }}
                             </span>
 
                             <h2 class="mt-4 text-3xl font-extrabold text-gray-900 md:text-4xl">
@@ -290,7 +290,7 @@
                                             </h3>
 
                                             <p class="mt-3 line-clamp-3 text-sm leading-7 text-gray-600">
-                                                {{ $package->description ?: 'Informasi perjalanan umroh bersama Ansar Travel.' }}
+                                                {{ $package->description ?: 'Informasi perjalanan umroh bersama Anshar Travel.' }}
                                             </p>
 
                                             <div class="mt-5 space-y-3 border-t border-gray-100 pt-5">
@@ -383,7 +383,7 @@
                             </span>
 
                             <h2 class="mt-4 text-3xl font-extrabold leading-tight text-gray-900 md:text-4xl">
-                                {{ $section->title ?: 'Testimoni Ansar Travel' }}
+                                {{ $section->title ?: 'Testimoni Anshar Travel' }}
                             </h2>
 
                             @if (data_get($section->content, 'description'))
@@ -398,7 +398,7 @@
                                 @foreach ($testimonialItems as $testimonial)
                                     @php
                                         $rating = (int) ($testimonial['rating'] ?? 0);
-                                        $name = $testimonial['name'] ?? 'Jamaah Ansar Travel';
+                                        $name = $testimonial['name'] ?? 'Jamaah Anshar Travel';
                                     @endphp
 
                                     <article class="flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg">
@@ -456,6 +456,7 @@
             @elseif ($section->section_type === 'gallery')
 
                 @php
+                    // Data galeri tetap berasal dari Section yang dikelola Admin.
                     $galleryItems = collect(data_get($section->content, 'items', []))
                         ->filter(fn ($photo) => is_array($photo) && !empty($photo['image_path']))
                         ->sortBy('sort_order')
@@ -465,57 +466,52 @@
                     $galleryTotal = $galleryItems->count();
                 @endphp
 
-                <section class="relative isolate overflow-hidden bg-[#08111F] px-5 py-20 text-white md:py-28">
-                    <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl"></div>
-                    <div class="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
+                <section class="bg-slate-50 px-5 py-14 md:py-20">
+                    <div class="mx-auto max-w-7xl">
 
-                    <div class="relative mx-auto max-w-7xl">
-                        <div class="mb-10 flex flex-col gap-7 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
+                        {{-- JUDUL SECTION DAN NAVIGASI KAROSEL --}}
+                        <div class="mb-7 flex flex-col gap-5 md:mb-8 md:flex-row md:items-end md:justify-between">
                             <div class="max-w-3xl">
-                                <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-4 py-2">
-                                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-                                    <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300">
-                                        {{ $section->subtitle ?: 'Dokumentasi Ansar Travel' }}
-                                    </span>
-                                </div>
+                                @if ($section->subtitle)
+                                    <p class="text-sm font-semibold text-amber-600">
+                                        {{ $section->subtitle }}
+                                    </p>
+                                @endif
 
-                                <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">
-                                    {{ $section->title ?: 'Momen Perjalanan Bersama Ansar Travel' }}
+                                <h2 class="mt-2 text-2xl font-bold leading-tight text-slate-900 md:text-3xl">
+                                    {{ $section->title ?: 'Galeri Anshar Travel' }}
                                 </h2>
 
                                 @if (data_get($section->content, 'description'))
-                                    <p class="mt-5 max-w-2xl text-sm leading-8 text-slate-300 md:text-base">
+                                    <p class="mt-3 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">
                                         {{ data_get($section->content, 'description') }}
-                                    </p>
-                                @else
-                                    <p class="mt-5 max-w-2xl text-sm leading-8 text-slate-300 md:text-base">
-                                        Rekam jejak perjalanan, kebersamaan, dan pengalaman jamaah dalam setiap langkah bersama Ansar Travel.
                                     </p>
                                 @endif
                             </div>
 
-                            @if ($galleryItems->isNotEmpty())
-                                <div class="flex shrink-0 items-center justify-between gap-5 lg:pb-1">
-                                    <div class="text-left">
-                                        <p class="text-3xl font-extrabold leading-none text-white md:text-4xl">
-                                            {{ str_pad((string) $galleryTotal, 2, '0', STR_PAD_LEFT) }}
-                                        </p>
-                                        <p class="mt-2 text-xs font-medium tracking-wide text-slate-400">FOTO DOKUMENTASI</p>
-                                    </div>
-                                    <div class="flex gap-2">
+                            @if ($galleryTotal > 1)
+                                <div class="flex shrink-0 items-center gap-3">
+                                    <span class="text-sm text-slate-500">
+                                        {{ $galleryTotal }} foto
+                                    </span>
+
+                                    <div class="flex items-center gap-2">
                                         <button
                                             type="button"
                                             data-carousel-prev="{{ $galleryCarouselId }}"
-                                            class="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xl text-white shadow-lg backdrop-blur transition hover:border-amber-300 hover:bg-amber-400 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-300"
+                                            aria-controls="{{ $galleryCarouselId }}"
                                             aria-label="Foto sebelumnya"
+                                            class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-lg text-slate-700 transition hover:border-amber-400 hover:bg-amber-400 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
                                         >
                                             &#8592;
                                         </button>
+
                                         <button
                                             type="button"
                                             data-carousel-next="{{ $galleryCarouselId }}"
-                                            class="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-xl text-white shadow-lg backdrop-blur transition hover:border-amber-300 hover:bg-amber-400 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-amber-300"
+                                            aria-controls="{{ $galleryCarouselId }}"
                                             aria-label="Foto berikutnya"
+                                            class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-lg text-slate-700 transition hover:border-amber-400 hover:bg-amber-400 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2"
                                         >
                                             &#8594;
                                         </button>
@@ -524,70 +520,71 @@
                             @endif
                         </div>
 
+                        {{-- ISI KAROSEL --}}
                         @if ($galleryItems->isNotEmpty())
-                            <div class="relative">
+                            <div>
                                 <div
                                     id="{{ $galleryCarouselId }}"
                                     data-gallery-carousel
-                                    class="gallery-carousel flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-5"
-                                    style="scrollbar-width:none;"
+                                    class="gallery-carousel flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2"
+                                    style="scrollbar-width: none; -ms-overflow-style: none;"
                                 >
                                     @foreach ($galleryItems as $photo)
                                         @php
-                                            $photoAlt = $photo['alt'] ?? $photo['caption'] ?? 'Foto galeri Ansar Travel';
+                                            $photoAlt = $photo['alt'] ?? $photo['caption'] ?? 'Foto galeri Anshar Travel';
                                             $photoCaption = $photo['caption'] ?? '';
                                         @endphp
 
-                                        <figure class="group relative w-[88%] shrink-0 snap-start overflow-hidden rounded-[1.6rem] border border-white/10 bg-slate-900 shadow-2xl shadow-black/20 sm:w-[62%] lg:w-[calc(33.333%-0.85rem)]">
+                                        <figure class="group w-[86%] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-200 bg-white sm:w-[52%] lg:w-[calc(33.333%_-_0.85rem)]">
                                             <button
                                                 type="button"
-                                                class="relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden text-left"
+                                                class="block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-slate-100 text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-amber-400"
                                                 data-gallery-trigger
                                                 data-gallery-group="section-{{ $section->id }}"
                                                 data-gallery-src="{{ asset('storage/' . $photo['image_path']) }}"
                                                 data-gallery-alt="{{ $photoAlt }}"
                                                 data-gallery-caption="{{ $photoCaption }}"
-                                                aria-label="Lihat foto {{ $photoAlt }}"
+                                                aria-label="Lihat foto {{ $photoAlt }} dalam ukuran lebih besar"
                                             >
                                                 <img
                                                     src="{{ asset('storage/' . $photo['image_path']) }}"
                                                     alt="{{ $photoAlt }}"
-                                                    class="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110"
+                                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                                                     loading="lazy"
                                                 >
-                                                <div class="absolute inset-0 bg-gradient-to-t from-[#020617]/90 via-[#020617]/10 to-transparent"></div>
-                                                <div class="absolute left-5 top-5 flex items-center gap-2">
-                                                    <span class="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-md">
-                                                        Ansar Moment
-                                                    </span>
-                                                </div>
-                                                <div class="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/30 text-white opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
-                                                    <span class="text-lg">↗</span>
-                                                </div>
-                                                <figcaption class="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                                                    <div class="mb-2 text-xs font-semibold tracking-[0.16em] text-amber-300">
-                                                        MOMEN {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
-                                                    </div>
-                                                    <p class="line-clamp-2 text-base font-bold leading-6 text-white md:text-lg">
-                                                        {{ $photoCaption ?: 'Perjalanan dan kebersamaan jamaah Ansar Travel' }}
-                                                    </p>
-                                                    <p class="mt-2 text-xs text-slate-300">Klik untuk melihat foto lebih besar</p>
-                                                </figcaption>
                                             </button>
+
+                                            @if ($photoCaption)
+                                                <figcaption class="border-t border-slate-100 px-4 py-3">
+                                                    <p class="line-clamp-2 text-sm font-medium leading-6 text-slate-800">
+                                                        {{ $photoCaption }}
+                                                    </p>
+                                                </figcaption>
+                                            @endif
                                         </figure>
                                     @endforeach
                                 </div>
 
-                                <div class="mt-3 flex items-center gap-4">
-                                    <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                                        <div data-gallery-progress="{{ $galleryCarouselId }}" class="h-full w-0 rounded-full bg-amber-400 transition-all duration-300"></div>
+                                @if ($galleryTotal > 1)
+                                    <div class="mt-5 flex items-center gap-3">
+                                        <div class="h-1 flex-1 overflow-hidden rounded-full bg-slate-200">
+                                            <div
+                                                data-gallery-progress="{{ $galleryCarouselId }}"
+                                                class="h-full w-0 rounded-full bg-amber-400 transition-all duration-300"
+                                            ></div>
+                                        </div>
+                                        <span
+                                            data-gallery-position="{{ $galleryCarouselId }}"
+                                            class="min-w-[4rem] text-right text-xs font-medium tabular-nums text-slate-500"
+                                        >
+                                            01 / {{ str_pad((string) $galleryTotal, 2, '0', STR_PAD_LEFT) }}
+                                        </span>
                                     </div>
-                                    <span data-gallery-position="{{ $galleryCarouselId }}" class="min-w-[4.5rem] text-right text-xs font-semibold tabular-nums text-slate-400">01 / {{ str_pad((string) $galleryTotal, 2, '0', STR_PAD_LEFT) }}</span>
-                                </div>
+                                @endif
                             </div>
                         @else
-                            <div class="rounded-2xl border border-white/10 bg-white/5 px-6 py-12 text-center text-sm text-slate-300">
-                                Belum ada foto galeri yang dapat ditampilkan. Periksa kembali foto pada form Edit Section.
+                            <div class="rounded-xl border border-slate-200 bg-white px-6 py-10 text-center text-sm text-slate-500">
+                                Belum ada foto galeri yang dapat ditampilkan. Silakan tambahkan foto melalui pengelolaan section di halaman admin.
                             </div>
                         @endif
                     </div>
@@ -599,7 +596,7 @@
                     $contactData = data_get($section->content, 'contact', []);
                     $whatsappDigits = preg_replace('/\\D+/', '', (string) ($contactData['whatsapp'] ?? ''));
                     $phoneDigits = preg_replace('/[^0-9+]/', '', (string) ($contactData['phone'] ?? ''));
-                    $whatsappMessage = rawurlencode('Assalamu alaikum, saya ingin mendapatkan informasi mengenai layanan Ansar Travel.');
+                    $whatsappMessage = rawurlencode('Assalamu alaikum, saya ingin mendapatkan informasi mengenai layanan Anshar Travel.');
                 @endphp
 
                 <section class="relative isolate overflow-hidden bg-[#08111F] px-5 py-20 text-white md:py-28">
@@ -610,7 +607,7 @@
                         <div class="flex flex-col justify-center">
                             <div class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-4 py-2">
                                 <span class="h-2 w-2 rounded-full bg-amber-400"></span>
-                                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300">{{ $section->subtitle ?: 'Hubungi Ansar Travel' }}</span>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-amber-300">{{ $section->subtitle ?: 'Hubungi Anshar Travel' }}</span>
                             </div>
 
                             <h2 class="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">
@@ -618,7 +615,7 @@
                             </h2>
 
                             <p class="mt-5 max-w-xl text-sm leading-8 text-slate-300 md:text-base">
-                                {{ data_get($section->content, 'description') ?: 'Hubungi tim Ansar Travel untuk mendapatkan informasi paket, jadwal keberangkatan, dan layanan perjalanan umroh.' }}
+                                {{ data_get($section->content, 'description') ?: 'Hubungi tim Anshar Travel untuk mendapatkan informasi paket, jadwal keberangkatan, dan layanan perjalanan umroh.' }}
                             </p>
 
                             @if ($whatsappDigits)
@@ -692,7 +689,7 @@
                                     </div>
                                 </div>
                             @elseif (!empty($contactData['maps_url']))
-                                <a href="{{ $contactData['maps_url'] }}" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-white/10 bg-white/[0.06] p-6 text-sm font-bold text-amber-300 transition hover:border-amber-300/50 sm:col-span-2">Lihat lokasi Ansar Travel di Google Maps &#8599;</a>
+                                <a href="{{ $contactData['maps_url'] }}" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-white/10 bg-white/[0.06] p-6 text-sm font-bold text-amber-300 transition hover:border-amber-300/50 sm:col-span-2">Lihat lokasi Anshar Travel di Google Maps &#8599;</a>
                             @endif
 
                             @if (empty(array_filter($contactData)))
@@ -748,8 +745,8 @@
             <div>
                 <div class="flex items-center gap-3">
                     <img
-                        src="{{ asset('images/ansar-travel-logo.png') }}"
-                        alt="Logo Ansar Travel"
+                        src="{{ asset('images/Anshar-travel-logo.png') }}"
+                        alt="Logo Anshar Travel"
                         class="h-12 w-12 object-contain brightness-0 invert"
                     >
                     <h3 class="text-xl font-extrabold">ANSHAR TRAVEL</h3>
@@ -757,7 +754,7 @@
 
                 <p class="mt-5 max-w-sm text-sm leading-7 text-gray-400">
                     Mitra perjalanan ibadah Anda. Temukan informasi layanan
-                    dan perjalanan bersama Ansar Travel.
+                    dan perjalanan bersama Anshar Travel.
                 </p>
             </div>
 
@@ -796,7 +793,7 @@
 
                 <p class="mt-5 text-sm leading-7 text-gray-400">
                     Untuk informasi lebih lanjut mengenai layanan dan
-                    perjalanan ibadah, silakan hubungi tim Ansar Travel.
+                    perjalanan ibadah, silakan hubungi tim Anshar Travel.
                 </p>
 
                 <a
@@ -810,7 +807,7 @@
         </div>
 
         <div class="border-t border-white/10 px-5 py-6 text-center text-sm text-gray-500">
-            &copy; {{ date('Y') }} Ansar Travel. Seluruh hak cipta dilindungi.
+            &copy; {{ date('Y') }} Anshar Travel. Seluruh hak cipta dilindungi.
         </div>
     </footer>
 

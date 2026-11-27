@@ -18,7 +18,7 @@
             </h1>
 
             <p class="mt-1 text-sm text-gray-500">
-                Atur halaman dan susunan konten website Ansar Travel.
+                Atur halaman dan susunan konten website Anshar Travel.
             </p>
         </div>
 

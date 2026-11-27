@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Kelompok & Jadwal - Muthawif Ansar Travel</title>
+    <title>Kelompok & Jadwal - Muthawif Anshar Travel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gray-50 font-sans antialiased">
@@ -78,7 +78,7 @@
                                     <tr>
                                         <td colspan="7" class="px-6 py-14 text-center">
                                             <p class="font-semibold text-gray-700">Belum ada kelompok yang ditugaskan.</p>
-                                            <p class="mt-1 text-sm text-gray-400">Hubungi Karyawan Ansar Travel apabila kelompok Anda belum tampil.</p>
+                                            <p class="mt-1 text-sm text-gray-400">Hubungi Karyawan Anshar Travel apabila kelompok Anda belum tampil.</p>
                                         </td>
                                     </tr>
                                 @endforelse

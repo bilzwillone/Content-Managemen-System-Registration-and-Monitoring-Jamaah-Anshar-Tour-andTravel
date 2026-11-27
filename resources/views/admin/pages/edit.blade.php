@@ -245,10 +245,14 @@
                                 type="number"
                                 name="nav_order"
                                 id="nav_order"
-                                value="{{ old('nav_order', $page->nav_order) }}"
-                                min="0"
+                                value="{{ old('nav_order', max(1, (int) $page->nav_order)) }}"
+                                min="1"
                                 class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100"
                             >
+
+                            <p class="mt-1 text-xs text-gray-400">
+                                Angka 1 menempatkan menu di posisi pertama. Jika kosong, posisi lama dipertahankan atau menu baru ditempatkan di akhir.
+                            </p>
 
                         </div>
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal Keberangkatan - Ansar Travel</title>
+    <title>Jadwal Keberangkatan - Anshar Travel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -22,7 +22,7 @@
             <div class="relative mx-auto max-w-7xl">
                 <div class="max-w-3xl">
                     <span class="inline-block rounded-full border border-[#FDD52E]/40 bg-[#FDD52E]/10 px-4 py-2 text-sm font-semibold text-[#FDD52E]">
-                        ANSAR TRAVEL
+                        Anshar TRAVEL
                     </span>
 
                     <h1 class="mt-6 text-4xl font-bold leading-tight sm:text-5xl">
@@ -31,7 +31,7 @@
                     </h1>
 
                     <p class="mt-5 max-w-2xl text-base leading-7 text-gray-300 sm:text-lg">
-                        Temukan jadwal perjalanan bersama Ansar Travel.
+                        Temukan jadwal perjalanan bersama Anshar Travel.
                         Pilih jadwal yang sesuai dengan rencana perjalanan Anda
                         dan dapatkan informasi keberangkatan serta ketersediaan kuota.
                     </p>
@@ -230,7 +230,7 @@
                                     </div>
 
                                     <a
-                                        href="https://wa.me/6282170700166?text={{ urlencode('Halo Ansar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
+                                        href="https://wa.me/6282170700166?text={{ urlencode('Halo Anshar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-[#FDD52E] px-5 py-3.5 text-sm font-bold text-gray-900 transition hover:bg-amber-400">
@@ -273,7 +273,7 @@
                                 Jadwal Tour & Wisata
                             </h3>
                             <p class="mt-1 text-sm text-gray-500">
-                                Pilihan perjalanan wisata bersama Ansar Travel.
+                                Pilihan perjalanan wisata bersama Anshar Travel.
                             </p>
                         </div>
 
@@ -411,7 +411,7 @@
                                     </div>
 
                                     <a
-                                        href="https://wa.me/6282170700166?text={{ urlencode('Halo Ansar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
+                                        href="https://wa.me/6282170700166?text={{ urlencode('Halo Anshar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-[#FDD52E] px-5 py-3.5 text-sm font-bold text-gray-900 transition hover:bg-amber-400">
@@ -456,30 +456,28 @@
                 </h2>
 
                 <p class="mx-auto mt-3 max-w-2xl text-sm leading-6 text-gray-700">
-                    Hubungi tim Ansar Travel untuk mendapatkan informasi lebih lanjut
+                    Hubungi tim Anshar Travel untuk mendapatkan informasi lebih lanjut
                     mengenai jadwal, program perjalanan, dan ketersediaan kuota.
                 </p>
 
                 <a
-                    href="https://wa.me/6282170700166?text={{ urlencode('Halo Ansar Travel, saya ingin mendapatkan informasi jadwal perjalanan.') }}"
+                    href="https://wa.me/6282170700166?text={{ urlencode('Halo Anshar Travel, saya ingin mendapatkan informasi jadwal perjalanan.') }}"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="mt-7 inline-flex items-center justify-center rounded-xl bg-[#151515] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-gray-800">
-                    Hubungi Ansar Travel
+                    Hubungi Anshar Travel
                 </a>
             </div>
         </section>
 
     </main>
 
-    <!-- Footer -->
     <footer class="bg-[#151515] px-5 py-8 text-center text-sm text-gray-400">
         <p>
-            &copy; {{ date('Y') }} Ansar Travel. Seluruh hak cipta dilindungi.
+            &copy; {{ date('Y') }} Anshar Travel. Seluruh hak cipta dilindungi.
         </p>
     </footer>
 
-    <!-- Tab Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const tabButtons = document.querySelectorAll('[data-schedule-tab]');

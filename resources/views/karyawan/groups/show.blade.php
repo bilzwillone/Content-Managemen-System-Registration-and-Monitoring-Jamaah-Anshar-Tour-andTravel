@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Detail Kelompok - Ansar Travel</title>
+    <title>Detail Kelompok - Anshar Travel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -632,7 +632,7 @@
 
                 {{-- Footer --}}
                 <p class="mb-4 text-xs text-gray-500">
-                    Pengelolaan kelompok ini dilakukan oleh Karyawan Ansar Travel.
+                    Pengelolaan kelompok ini dilakukan oleh Karyawan Anshar Travel.
                 </p>
 
             </div>

@@ -216,7 +216,7 @@ class JamaahPortalController extends Controller
         $jamaah = $this->currentJamaah();
 
         if (!$jamaah) {
-            abort(403, 'Akun Anda belum terhubung dengan data jamaah. Pastikan email akun sama dengan email pada data pendaftaran, sudah terverifikasi, atau hubungi Karyawan Ansar Travel.');
+            abort(403, 'Akun Anda belum terhubung dengan data jamaah. Pastikan email akun sama dengan email pada data pendaftaran, sudah terverifikasi, atau hubungi Karyawan Anshar Travel.');
         }
 
         return $jamaah;

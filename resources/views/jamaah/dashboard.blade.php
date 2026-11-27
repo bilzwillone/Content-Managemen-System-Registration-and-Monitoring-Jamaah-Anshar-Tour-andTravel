@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Jamaah - Ansar Travel</title>
+    <title>Dashboard Jamaah - Anshar Travel</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-gray-50 font-sans antialiased">
@@ -14,7 +14,7 @@
         <div class="w-full space-y-6">
 
             <header>
-                <p class="text-sm font-semibold text-black-900">PORTAL JAMAAH ANSAR TRAVEL</p>
+                <p class="text-sm font-semibold text-black-900">PORTAL JAMAAH Anshar TRAVEL</p>
                 <h1 class="mt-2 text-2xl font-bold text-gray-900">Dashboard Jamaah</h1>
                 <p class="mt-1 text-sm text-gray-500">Ringkasan informasi pendaftaran dan perjalanan Anda.</p>
             </header>
@@ -33,7 +33,7 @@
                             <h2 class="font-bold text-amber-900">Data jamaah belum terhubung</h2>
                             <p class="mt-2 text-sm leading-6 text-amber-800">
                                 Akun Anda belum terhubung dengan data pendaftaran jamaah. Pastikan email akun sudah diverifikasi
-                                dan sama dengan email yang dicatat oleh Karyawan Ansar Travel. Jika masih belum muncul,
+                                dan sama dengan email yang dicatat oleh Karyawan Anshar Travel. Jika masih belum muncul,
                                 hubungi Karyawan untuk pemeriksaan data.
                             </p>
                         </div>

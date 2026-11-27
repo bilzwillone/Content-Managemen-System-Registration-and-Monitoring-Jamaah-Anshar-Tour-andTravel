@@ -13,13 +13,13 @@ class PageSeeder extends Seeder
             [
                 'title' => 'Beranda',
                 'slug' => 'beranda',
-                'description' => 'Halaman utama website Ansar Travel.',
+                'description' => 'Halaman utama website Anshar Travel.',
                 'is_published' => true,
             ],
             [
                 'title' => 'Layanan',
                 'slug' => 'layanan',
-                'description' => 'Informasi layanan perjalanan umroh Ansar Travel.',
+                'description' => 'Informasi layanan perjalanan umroh Anshar Travel.',
                 'is_published' => true,
             ],
             [
@@ -31,19 +31,19 @@ class PageSeeder extends Seeder
             [
                 'title' => 'Tentang Kami',
                 'slug' => 'tentang-kami',
-                'description' => 'Profil dan informasi tentang Ansar Travel.',
+                'description' => 'Profil dan informasi tentang Anshar Travel.',
                 'is_published' => true,
             ],
             [
                 'title' => 'Info',
                 'slug' => 'info',
-                'description' => 'Berita dan informasi terbaru Ansar Travel.',
+                'description' => 'Berita dan informasi terbaru Anshar Travel.',
                 'is_published' => true,
             ],
             [
                 'title' => 'Kontak',
                 'slug' => 'kontak',
-                'description' => 'Informasi kontak dan lokasi Ansar Travel.',
+                'description' => 'Informasi kontak dan lokasi Anshar Travel.',
                 'is_published' => true,
             ],
         ];

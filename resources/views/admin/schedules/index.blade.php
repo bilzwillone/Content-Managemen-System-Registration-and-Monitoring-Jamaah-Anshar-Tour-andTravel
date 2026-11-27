@@ -26,7 +26,7 @@
             </h1>
 
             <p class="mt-2 text-sm text-gray-500">
-                Kelola jadwal perjalanan umroh dan tour Ansar Travel.
+                Kelola jadwal perjalanan umroh dan tour Anshar Travel.
             </p>
         </div>
 

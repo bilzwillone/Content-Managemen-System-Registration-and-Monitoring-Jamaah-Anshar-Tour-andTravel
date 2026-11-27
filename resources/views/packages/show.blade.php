@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ $package->name }} - Ansar Travel</title>
+    <title>{{ $package->name }} - Anshar Travel</title>
 
     <meta name="description" content="{{ $package->description }}">
 
@@ -32,7 +32,7 @@
 
                 <div class="mt-8">
                     <span class="rounded-full bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-wider text-gray-800">
-                        ANSAR TRAVEL
+                        Anshar TRAVEL
                     </span>
 
                     <h1 class="mt-5 text-3xl font-extrabold leading-tight text-gray-900 md:text-5xl">
@@ -91,7 +91,7 @@
                                     </h2>
 
                                     <p class="mt-2 text-sm text-gray-500">
-                                        Lihat dokumentasi dan fasilitas perjalanan bersama Ansar Travel.
+                                        Lihat dokumentasi dan fasilitas perjalanan bersama Anshar Travel.
                                     </p>
                                 </div>
 
@@ -161,7 +161,7 @@
                             </h2>
 
                             <div class="mt-4 text-sm leading-8 text-gray-600">
-                                {{ $package->description ?: 'Informasi perjalanan umroh bersama Ansar Travel.' }}
+                                {{ $package->description ?: 'Informasi perjalanan umroh bersama Anshar Travel.' }}
                             </div>
 
                         </div>
@@ -336,7 +336,7 @@
                                 </a>
 
                                 <p class="text-center text-xs leading-6 text-gray-500">
-                                    Hubungi tim Ansar Travel untuk mendapatkan informasi lebih lanjut mengenai paket ini.
+                                    Hubungi tim Anshar Travel untuk mendapatkan informasi lebih lanjut mengenai paket ini.
                                 </p>
 
                             </div>
@@ -360,7 +360,7 @@
                 <h3 class="text-xl font-extrabold">ANSHAR TRAVEL</h3>
                 <p class="mt-4 text-sm leading-7 text-gray-400">
                     Mitra perjalanan ibadah Anda. Temukan informasi paket perjalanan
-                    bersama Ansar Travel.
+                    bersama Anshar Travel.
                 </p>
             </div>
 
@@ -380,7 +380,7 @@
                 <h3 class="font-bold">Hubungi Kami</h3>
                 <p class="mt-4 text-sm leading-7 text-gray-400">
                     Untuk informasi lebih lanjut mengenai paket perjalanan ibadah,
-                    silakan hubungi tim Ansar Travel.
+                    silakan hubungi tim Anshar Travel.
                 </p>
 
                 <a href="/kontak"
@@ -392,7 +392,7 @@
         </div>
 
         <div class="border-t border-white/10 px-5 py-6 text-center text-sm text-gray-500">
-            &copy; {{ date('Y') }} Ansar Travel. Seluruh hak cipta dilindungi.
+            &copy; {{ date('Y') }} Anshar Travel. Seluruh hak cipta dilindungi.
         </div>
     </footer>
 <script>

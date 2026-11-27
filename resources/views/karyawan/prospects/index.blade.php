@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Calon Jamaah & CRM - Ansar Travel</title>
+    <title>Calon Jamaah & CRM - Anshar Travel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -404,7 +404,7 @@
 
                 <!-- FOOTER -->
                 <footer class="border-t border-gray-200 pt-5 text-center text-xs text-gray-400">
-                    &copy; {{ date('Y') }} Ansar Travel.
+                    &copy; {{ date('Y') }} Anshar Travel.
                 </footer>
 
             </div>
