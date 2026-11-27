@@ -831,7 +831,7 @@
                     <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
                         <div>
                             <label for="contact_whatsapp" class="mb-2 block text-sm font-semibold text-gray-700">Nomor WhatsApp</label>
-                            <input type="text" id="contact_whatsapp" name="contact[whatsapp]" value="{{ old('contact.whatsapp', data_get($section->content, 'contact.whatsapp', '6282170700166')) }}" placeholder="Contoh: 6282170700166" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">
+                            <input type="text" id="contact_whatsapp" name="contact[whatsapp]" value="{{ old('contact.whatsapp', data_get($section->content, 'contact.whatsapp', '6282311150505')) }}" placeholder="Contoh: 6282311150505" class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm">
                             <p class="mt-1 text-xs text-gray-400">Gunakan kode negara, tanpa tanda + atau spasi.</p>
                             @error('contact.whatsapp') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>

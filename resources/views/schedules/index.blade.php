@@ -8,19 +8,22 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-gray-50 text-gray-800">
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-800">
 
     @include('partials.public-navbar')
 
-    <main>
+    <main class="flex-grow">
 
         <!-- Hero Jadwal -->
-        <section class="relative overflow-hidden px-5 py-20 text-white sm:py-24" style="background-color: #151515 !important;">
+        <section class="relative overflow-hidden px-5 py-20 text-white sm:py-24"
+                 style="background-color: #151515 !important;">
+
             <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#FDD52E]/10 blur-3xl"></div>
             <div class="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-[#FDD52E]/10 blur-3xl"></div>
 
             <div class="relative mx-auto max-w-7xl">
                 <div class="max-w-3xl">
+
                     <span class="inline-block rounded-full border border-[#FDD52E]/40 bg-[#FDD52E]/10 px-4 py-2 text-sm font-semibold text-[#FDD52E]">
                         Anshar TRAVEL
                     </span>
@@ -35,6 +38,7 @@
                         Pilih jadwal yang sesuai dengan rencana perjalanan Anda
                         dan dapatkan informasi keberangkatan serta ketersediaan kuota.
                     </p>
+
                 </div>
             </div>
         </section>
@@ -124,7 +128,6 @@
 
                             <div class="grid md:grid-cols-12">
 
-                                <!-- Informasi Utama -->
                                 <div class="p-6 md:col-span-8 md:p-8">
 
                                     <div class="flex flex-wrap items-start justify-between gap-3">
@@ -230,7 +233,7 @@
                                     </div>
 
                                     <a
-                                        href="https://wa.me/6282170700166?text={{ urlencode('Halo Anshar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
+                                        href="https://wa.me/6282311150505?text={{ urlencode('Halo Anshar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-[#FDD52E] px-5 py-3.5 text-sm font-bold text-gray-900 transition hover:bg-amber-400">
@@ -240,7 +243,6 @@
                                 </div>
 
                             </div>
-
                         </article>
 
                     @empty
@@ -411,7 +413,7 @@
                                     </div>
 
                                     <a
-                                        href="https://wa.me/6282170700166?text={{ urlencode('Halo Anshar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
+                                        href="https://wa.me/6282311150505?text={{ urlencode('Halo Anshar Travel, saya ingin bertanya mengenai jadwal ' . $schedule->name) }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-[#FDD52E] px-5 py-3.5 text-sm font-bold text-gray-900 transition hover:bg-amber-400">
@@ -421,7 +423,6 @@
                                 </div>
 
                             </div>
-
                         </article>
 
                     @empty
@@ -451,6 +452,7 @@
         <!-- CTA -->
         <section class="px-5 pb-16">
             <div class="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#FDD52E] px-6 py-12 text-center sm:px-12">
+
                 <h2 class="text-2xl font-bold text-gray-900 sm:text-3xl">
                     Masih Memiliki Pertanyaan?
                 </h2>
@@ -461,30 +463,133 @@
                 </p>
 
                 <a
-                    href="https://wa.me/6282170700166?text={{ urlencode('Halo Anshar Travel, saya ingin mendapatkan informasi jadwal perjalanan.') }}"
+                    href="https://wa.me/6282311150505?text={{ urlencode('Halo Anshar Travel, saya ingin mendapatkan informasi jadwal perjalanan.') }}"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="mt-7 inline-flex items-center justify-center rounded-xl bg-[#151515] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-gray-800">
                     Hubungi Anshar Travel
                 </a>
+
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-[#151515] px-5 py-8 text-center text-sm text-gray-400">
-        <p>
+    <!-- Footer Anshar Travel -->
+    <footer class="mt-auto bg-gray-950 text-white">
+
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-3 lg:px-8">
+
+            <!-- Identitas -->
+            <div>
+                <div class="flex items-center gap-3">
+                    <img
+                        src="{{ asset('images/Anshar-travel-logo.png') }}"
+                        alt="Logo Anshar Travel"
+                        class="h-12 w-12 object-contain brightness-0 invert"
+                    >
+
+                    <h3 class="text-xl font-extrabold">
+                        ANSHAR TRAVEL
+                    </h3>
+                </div>
+
+                <p class="mt-5 max-w-sm text-sm leading-7 text-gray-400">
+                    Mitra perjalanan ibadah Anda. Temukan informasi layanan
+                    dan perjalanan bersama Anshar Travel.
+                </p>
+            </div>
+
+            <!-- Navigasi -->
+            <div>
+                <h3 class="text-lg font-bold">
+                    Navigasi
+                </h3>
+
+                <div class="mt-5 grid grid-cols-2 gap-4 text-sm text-gray-400">
+
+                    @if(isset($navbarPages) && $navbarPages->count())
+
+                        @foreach ($navbarPages as $navPage)
+
+                            @if ($navPage->slug === 'layanan' && ($hasPackagesPage ?? false))
+                                @continue
+                            @endif
+
+                            @php
+                                if ($navPage->slug === 'beranda') {
+                                    $footerUrl = url('/');
+                                } elseif (in_array($navPage->slug, ['layanan', 'paket-umroh'])) {
+                                    $footerUrl = route('packages.index');
+                                } else {
+                                    $footerUrl = url('/' . $navPage->slug);
+                                }
+
+                                $footerTitle = $navPage->slug === 'layanan'
+                                    ? 'Paket Umroh'
+                                    : $navPage->title;
+                            @endphp
+
+                            <a href="{{ $footerUrl }}" class="transition hover:text-amber-400">
+                                {{ $footerTitle }}
+                            </a>
+
+                        @endforeach
+
+                    @else
+
+                        <a href="{{ url('/') }}" class="transition hover:text-amber-400">Beranda</a>
+                        <a href="{{ route('packages.index') }}" class="transition hover:text-amber-400">Paket Umroh</a>
+                        <a href="{{ url('/jadwal') }}" class="transition hover:text-amber-400">Jadwal</a>
+                        <a href="{{ url('/tentang-kami') }}" class="transition hover:text-amber-400">Tentang Kami</a>
+                        <a href="{{ url('/info') }}" class="transition hover:text-amber-400">Info</a>
+                        <a href="{{ url('/kontak') }}" class="transition hover:text-amber-400">Kontak</a>
+
+                    @endif
+
+                </div>
+            </div>
+
+            <!-- Hubungi Kami -->
+            <div>
+                <h3 class="text-lg font-bold">
+                    Hubungi Kami
+                </h3>
+
+                <p class="mt-5 text-sm leading-7 text-gray-400">
+                    Untuk informasi lebih lanjut mengenai layanan dan
+                    perjalanan ibadah, silakan hubungi tim Anshar Travel.
+                </p>
+
+                <a
+                    href="https://wa.me/6282311150505"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-5 inline-block rounded-full bg-amber-400 px-6 py-3 text-sm font-bold text-gray-900 transition hover:bg-amber-500">
+                    Hubungi Kami
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-white/10 px-5 py-6 text-center text-sm text-gray-500">
             &copy; {{ date('Y') }} Anshar Travel. Seluruh hak cipta dilindungi.
-        </p>
+        </div>
+
     </footer>
 
+    <!-- Script Tab Jadwal -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+
             const tabButtons = document.querySelectorAll('[data-schedule-tab]');
             const panels = document.querySelectorAll('.schedule-panel');
 
             tabButtons.forEach(function (button) {
+
                 button.addEventListener('click', function () {
+
                     const selectedTab = button.dataset.scheduleTab;
 
                     tabButtons.forEach(function (tab) {
@@ -503,8 +608,11 @@
 
                     document.getElementById('schedule-panel-' + selectedTab)
                         .classList.remove('hidden');
+
                 });
+
             });
+
         });
     </script>
 
