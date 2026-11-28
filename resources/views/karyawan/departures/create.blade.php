@@ -99,7 +99,7 @@
                                     id="schedule_id"
                                     name="schedule_id"
                                     required
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                     <option value="">
@@ -153,7 +153,7 @@
                                     name="notes"
                                     rows="4"
                                     placeholder="Tambahkan catatan awal mengenai persiapan keberangkatan..."
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('notes') }}</textarea>
 
                                 <p class="mt-1.5 text-xs text-gray-400">

@@ -35,14 +35,6 @@
                             Kelola dan pantau kesiapan perjalanan jamaah Anshar Travel.
                         </p>
                     </div>
-
-                    <a
-                        href="{{ route('karyawan.departures.create') }}"
-                        class="inline-flex items-center rounded-lg bg-yellow-400 px-5 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-yellow-500"
-                    >
-                        + Buat Persiapan
-                    </a>
-
                 </div>
 
                 {{-- Notifications --}}
@@ -261,28 +253,15 @@
                                             @endif
 
                                         </td>
-                                        {{-- Action --}}
+                                       
                                         <td class="whitespace-nowrap px-6 py-5">
 
-                                            @if ($preparation)
-
-                                                <a
-                                                    href="{{ route('karyawan.departures.show', $preparation) }}"
-                                                    class="inline-flex rounded-lg bg-gray-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-gray-700"
-                                                >
-                                                    Edit Persiapan
-                                                </a>
-
-                                            @else
-
-                                                <a
-                                                    href="{{ route('karyawan.departures.create') }}"
-                                                    class="inline-flex rounded-lg bg-yellow-400 px-3 py-2 text-xs font-semibold text-gray-900 transition hover:bg-yellow-500"
-                                                >
-                                                    Buat Persiapan
-                                                </a>
-
-                                            @endif
+                                            <a
+                                                href="{{ route('karyawan.departures.manage', $schedule) }}"
+                                                class="inline-flex items-center rounded-lg bg-yellow-400 px-4 py-2 text-xs font-semibold text-gray-900 transition hover:bg-yellow-500"
+                                            >
+                                                Kelola
+                                            </a>
 
                                         </td>
 
@@ -322,17 +301,8 @@
                     @endif
 
                 </div>
-
-                {{-- Footer --}}
-                <p class="mt-5 text-xs text-gray-500">
-                    Data persiapan keberangkatan dikelola berdasarkan jadwal yang tersedia pada sistem.
-                </p>
-
             </div>
-
         </main>
-
     </div>
-
 </body>
 </html>

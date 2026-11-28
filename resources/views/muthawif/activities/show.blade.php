@@ -61,12 +61,12 @@
                                         @csrf
                                         @method('PATCH')
                                         <label class="block text-xs font-medium text-gray-600">Ubah Status</label>
-                                        <select name="status" required class="w-full rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400">
+                                        <select name="status" required class="w-full rounded-lg border border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400">
                                             <option value="belum_dilaksanakan" @selected($participant->status === 'belum_dilaksanakan')>Belum Dilaksanakan</option>
                                             <option value="sedang_berlangsung" @selected($participant->status === 'sedang_berlangsung')>Sedang Berlangsung</option>
                                             <option value="selesai_dilaksanakan" @selected($participant->status === 'selesai_dilaksanakan')>Selesai Dilaksanakan</option>
                                         </select>
-                                        <textarea name="assistance_notes" rows="2" maxlength="5000" placeholder="Catatan kondisi atau kebutuhan jamaah..." class="w-full rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400">{{ $participant->assistance_notes }}</textarea>
+                                        <textarea name="assistance_notes" rows="2" maxlength="5000" placeholder="Catatan kondisi atau kebutuhan jamaah..." class="w-full rounded-lg border border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400">{{ $participant->assistance_notes }}</textarea>
                                         <button type="submit" class="w-full rounded-lg bg-yellow-400 px-3 py-2 text-xs font-semibold text-gray-900 hover:bg-yellow-500">Simpan Status</button>
                                     </form>
                                 </td>

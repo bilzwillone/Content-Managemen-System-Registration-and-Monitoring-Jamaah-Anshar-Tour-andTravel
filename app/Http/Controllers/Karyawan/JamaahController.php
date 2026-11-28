@@ -190,8 +190,8 @@ class JamaahController extends Controller
                 'max:1000',
             ],
         ], [
-            'cancellation_reason.required' =>
-                'Alasan pembatalan wajib diisi.',
+        'cancellation_reason' => $validated['cancellation_reason']
+            ?? 'Pendaftaran dibatalkan oleh karyawan.',
         ]);
 
         DB::transaction(function () use ($jamaah, $validated) {

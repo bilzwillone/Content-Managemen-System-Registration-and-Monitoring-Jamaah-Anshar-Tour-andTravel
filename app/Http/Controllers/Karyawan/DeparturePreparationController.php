@@ -22,6 +22,29 @@ class DeparturePreparationController extends Controller
         return view('karyawan.departures.index', compact('schedules'));
     }
 
+    public function manage(Schedule $schedule)
+    {
+        $preparation = DB::transaction(function () use ($schedule) {
+            $lockedSchedule = Schedule::whereKey($schedule->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            return $lockedSchedule->departurePreparation()
+                ->firstOrCreate(
+                    [],
+                    [
+                        'status' => 'draft',
+                        'notes' => null,
+                        'created_by' => auth()->id(),
+                    ]
+                );
+        });
+
+        return redirect()
+            ->route('karyawan.departures.show', $preparation)
+            ->with('success', 'Halaman pengelolaan persiapan keberangkatan berhasil dibuka.');
+    }
+
     public function create()
     {
         $schedules = Schedule::withCount('groups')

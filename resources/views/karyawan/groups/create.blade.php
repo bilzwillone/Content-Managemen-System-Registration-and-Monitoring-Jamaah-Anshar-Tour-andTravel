@@ -104,7 +104,7 @@
                                     required
                                     maxlength="255"
                                     placeholder="Contoh: Kelompok A"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                 <p class="mt-1.5 text-xs text-gray-400">
@@ -128,7 +128,7 @@
                                     id="schedule_id"
                                     name="schedule_id"
                                     required
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                     <option value="">
@@ -181,7 +181,7 @@
                                     name="notes"
                                     rows="4"
                                     placeholder="Tambahkan catatan mengenai kelompok apabila diperlukan..."
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('notes') }}</textarea>
 
                                 <p class="mt-1.5 text-xs text-gray-400">

@@ -241,7 +241,7 @@
                                     value="{{ old('name', $group->name) }}"
                                     required
                                     maxlength="255"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                             </div>
@@ -255,7 +255,7 @@
                                 <select
                                     name="status"
                                     required
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                     <option value="persiapan" @selected(old('status', $group->status) === 'persiapan')>
@@ -293,7 +293,7 @@
                             <textarea
                                 name="notes"
                                 rows="3"
-                                class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                             >{{ old('notes', $group->notes) }}</textarea>
 
                         </div>
@@ -348,7 +348,7 @@
                                 <select
                                     name="jamaah_id"
                                     required
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                     <option value="">
@@ -377,7 +377,7 @@
                                     type="text"
                                     name="notes"
                                     placeholder="Catatan anggota"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                             </div>
@@ -538,7 +538,7 @@
                                 <select
                                     name="muthawif_ids[]"
                                     required
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                     <option value="">
@@ -570,7 +570,7 @@
                                 <select
                                     name="muthawif_ids[]"
                                     required
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                     <option value="">

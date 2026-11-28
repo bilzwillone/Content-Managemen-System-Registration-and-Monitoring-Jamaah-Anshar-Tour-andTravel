@@ -198,6 +198,9 @@ Route::middleware(['auth', 'role:karyawan'])
             [ProspectController::class, 'convertToJamaah']
         )->name('prospects.convert');
 
+        Route::get('/jamaahs', [JamaahController::class, 'index'])
+            ->name('jamaahs.index');
+
         Route::post('/jamaahs/{jamaah}/cancel', [JamaahController::class, 'cancel'])
             ->name('jamaahs.cancel');
 
@@ -214,6 +217,9 @@ Route::middleware(['auth', 'role:karyawan'])
 
             Route::get('/', [DeparturePreparationController::class, 'index'])
                 ->name('index');
+
+            Route::get('/{schedule}/manage', [DeparturePreparationController::class,'manage'])
+                ->name('manage');
 
             Route::get('/create', [DeparturePreparationController::class, 'create'])
                 ->name('create');

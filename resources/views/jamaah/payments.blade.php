@@ -55,18 +55,18 @@
                         @csrf
                         <div>
                             <label for="payment_type" class="mb-1.5 block text-xs font-medium text-gray-700">Jenis Pembayaran</label>
-                            <select id="payment_type" name="payment_type" required class="w-full rounded-lg border-gray-300 px-3 py-2.5 text-sm focus:border-yellow-400 focus:ring-yellow-400">
+                            <select id="payment_type" name="payment_type" required class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-yellow-400 focus:ring-yellow-400">
                                 <option value="dp">Uang Muka (DP)</option><option value="cicilan">Cicilan</option><option value="pelunasan">Pelunasan</option>
                             </select>
                         </div>
                         <div>
                             <label for="amount" class="mb-1.5 block text-xs font-medium text-gray-700">Nominal Pembayaran (Rp)</label>
-                            <input id="amount" type="number" name="amount" min="1" max="{{ (int) $remainingBill }}" step="1" required placeholder="Masukkan nominal" class="w-full rounded-lg border-gray-300 px-3 py-2.5 text-sm focus:border-yellow-400 focus:ring-yellow-400">
+                            <input id="amount" type="number" name="amount" min="1" max="{{ (int) $remainingBill }}" step="1" required placeholder="Masukkan nominal" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-yellow-400 focus:ring-yellow-400">
                             <p class="mt-1 text-xs text-gray-400">Maksimal Rp{{ number_format($remainingBill, 0, ',', '.') }}</p>
                         </div>
                         <div class="md:col-span-2">
                             <label for="notes" class="mb-1.5 block text-xs font-medium text-gray-700">Catatan (Opsional)</label>
-                            <input id="notes" type="text" name="notes" maxlength="1000" placeholder="Contoh: Pembayaran DP tahap pertama" class="w-full rounded-lg border-gray-300 px-3 py-2.5 text-sm focus:border-yellow-400 focus:ring-yellow-400">
+                            <input id="notes" type="text" name="notes" maxlength="1000" placeholder="Contoh: Pembayaran DP tahap pertama" class="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-yellow-400 focus:ring-yellow-400">
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 md:col-span-2">
                             <p class="text-xs text-gray-500">Pembayaran diproses secara aman melalui Midtrans.</p>

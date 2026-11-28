@@ -85,33 +85,54 @@
                         </h2>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3">
 
-                        <div>
-                            <p class="text-xs text-gray-400">Nama Jadwal</p>
+                        <div class="rounded-lg bg-gray-50 p-3">
+                            <p class="text-xs text-gray-500">Nama Jadwal / Paket</p>
                             <p class="mt-1 font-semibold text-gray-800">
                                 {{ $preparation->schedule?->name ?? '-' }}
                             </p>
                         </div>
 
-                        <div>
-                            <p class="text-xs text-gray-400">Jenis Perjalanan</p>
+                        <div class="rounded-lg bg-gray-50 p-3">
+                            <p class="text-xs text-gray-500">Jenis Perjalanan</p>
                             <p class="mt-1 font-semibold capitalize text-gray-800">
                                 {{ $preparation->schedule?->type ?? '-' }}
                             </p>
                         </div>
 
-                        <div>
-                            <p class="text-xs text-gray-400">Tanggal Berangkat</p>
+                        <div class="rounded-lg bg-gray-50 p-3">
+                            <p class="text-xs text-gray-500">Maskapai</p>
+                            <p class="mt-1 font-semibold text-gray-800">
+                                {{ $preparation->schedule?->airline ?: $preparation->schedule?->package?->airline ?: '-' }}
+                            </p>
+                        </div>
+
+                        <div class="rounded-lg bg-gray-50 p-3">
+                            <p class="text-xs text-gray-500">Tanggal Berangkat</p>
                             <p class="mt-1 font-semibold text-gray-800">
                                 {{ $preparation->schedule?->departure_date?->format('d M Y') ?? '-' }}
                             </p>
                         </div>
 
-                        <div>
-                            <p class="text-xs text-gray-400">Tanggal Kembali</p>
+                        <div class="rounded-lg bg-gray-50 p-3">
+                            <p class="text-xs text-gray-500">Tanggal Kembali</p>
                             <p class="mt-1 font-semibold text-gray-800">
                                 {{ $preparation->schedule?->return_date?->format('d M Y') ?? '-' }}
+                            </p>
+                        </div>
+
+                        <div class="rounded-lg bg-gray-50 p-3">
+                            <p class="text-xs text-gray-500">Durasi Perjalanan</p>
+                            <p class="mt-1 font-semibold text-gray-800">
+                                {{ $preparation->schedule?->duration_label ?? '-' }}
+                            </p>
+                        </div>
+
+                        <div class="rounded-lg bg-gray-50 p-3 sm:col-span-2 lg:col-span-3">
+                            <p class="text-xs text-gray-500">Catatan Penerbangan dari Paket</p>
+                            <p class="mt-1 text-sm text-gray-700">
+                                {{ $preparation->schedule?->package?->flight_note ?: 'Tidak ada catatan penerbangan pada data paket.' }}
                             </p>
                         </div>
 
@@ -178,23 +199,46 @@
                     @method('PUT')
 
                     <details class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-                        <summary class="cursor-pointer list-none px-4 py-3 font-semibold text-gray-800 hover:bg-gray-50">
-                            Ubah Informasi Persiapan Keberangkatan
-                            <span class="ml-2 text-xs font-normal text-gray-500">(Penerbangan, hotel, transportasi, manasik, briefing, dan status)</span>
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-semibold text-gray-800 transition hover:bg-gray-50">
+                            <span>
+                                Ubah Informasi Persiapan Keberangkatan
+                                <span class="mt-1 block text-xs font-normal text-gray-500">
+                                    Penerbangan, hotel, transportasi, manasik, briefing, dan status
+                                </span>
+                            </span>
+                            <span class="shrink-0 rounded-lg bg-yellow-100 px-3 py-2 text-xs font-semibold text-yellow-800">
+                                Buka Formulir
+                            </span>
                         </summary>
                         <div class="border-t border-gray-100 p-4">
 
                     {{-- Flight Information --}}
                     <div class="mb-4 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
 
-                        <div class="border-b border-gray-200 px-4 py-3">
+                        <div class="border-b border-gray-200 bg-gray-50 px-5 py-4">
                             <h2 class="font-semibold text-gray-800">
                                 Informasi Penerbangan
                             </h2>
 
                             <p class="mt-1 text-sm text-gray-500">
-                                Informasi penerbangan keberangkatan dan kepulangan jamaah.
+                                Data maskapai diambil dari paket. Lengkapi nomor penerbangan, bandara, dan waktu perjalanan di bawah.
                             </p>
+
+                            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <div class="rounded-lg border border-gray-200 bg-white p-3">
+                                    <p class="text-xs text-gray-500">Maskapai dari Paket</p>
+                                    <p class="mt-1 font-semibold text-gray-800">
+                                        {{ $preparation->schedule?->airline ?: $preparation->schedule?->package?->airline ?: '-' }}
+                                    </p>
+                                </div>
+
+                                <div class="rounded-lg border border-gray-200 bg-white p-3">
+                                    <p class="text-xs text-gray-500">Catatan Penerbangan</p>
+                                    <p class="mt-1 text-sm text-gray-700">
+                                        {{ $preparation->schedule?->package?->flight_note ?: 'Belum ada catatan penerbangan dari paket.' }}
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="space-y-6 p-4">
@@ -216,7 +260,7 @@
                                             name="departure_flight_number"
                                             value="{{ old('departure_flight_number', $preparation->departure_flight_number) }}"
                                             placeholder="Contoh: GA 820"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -230,7 +274,7 @@
                                             name="departure_airport"
                                             value="{{ old('departure_airport', $preparation->departure_airport) }}"
                                             placeholder="Contoh: Bandara Soekarno-Hatta"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -244,7 +288,7 @@
                                             name="arrival_airport"
                                             value="{{ old('arrival_airport', $preparation->arrival_airport) }}"
                                             placeholder="Contoh: King Abdulaziz International Airport"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -257,7 +301,7 @@
                                             type="datetime-local"
                                             name="departure_at"
                                             value="{{ old('departure_at', $preparation->departure_at?->format('Y-m-d\TH:i')) }}"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -270,7 +314,7 @@
                                             type="datetime-local"
                                             name="arrival_at"
                                             value="{{ old('arrival_at', $preparation->arrival_at?->format('Y-m-d\TH:i')) }}"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -296,7 +340,7 @@
                                             name="return_flight_number"
                                             value="{{ old('return_flight_number', $preparation->return_flight_number) }}"
                                             placeholder="Contoh: GA 821"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -309,7 +353,7 @@
                                             type="datetime-local"
                                             name="return_departure_at"
                                             value="{{ old('return_departure_at', $preparation->return_departure_at?->format('Y-m-d\TH:i')) }}"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -322,7 +366,7 @@
                                             type="datetime-local"
                                             name="return_arrival_at"
                                             value="{{ old('return_arrival_at', $preparation->return_arrival_at?->format('Y-m-d\TH:i')) }}"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -357,10 +401,13 @@
                                 <input
                                     type="text"
                                     name="makkah_hotel_name"
-                                    value="{{ old('makkah_hotel_name', $preparation->makkah_hotel_name) }}"
+                                    value="{{ old('makkah_hotel_name', $preparation->makkah_hotel_name ?: $preparation->schedule?->package?->hotel_makkah) }}"
                                     placeholder="Masukkan nama hotel di Makkah"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
+                                <p class="mt-1 text-xs text-gray-500">
+                                    Nilai awal mengikuti data hotel Makkah pada paket dan masih dapat disesuaikan.
+                                </p>
                             </div>
 
                             <div class="md:col-span-2">
@@ -371,7 +418,7 @@
                                 <textarea
                                     name="makkah_hotel_address"
                                     rows="3"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('makkah_hotel_address', $preparation->makkah_hotel_address) }}</textarea>
                             </div>
 
@@ -384,7 +431,7 @@
                                     type="date"
                                     name="makkah_check_in"
                                     value="{{ old('makkah_check_in', $preparation->makkah_check_in?->format('Y-m-d')) }}"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -397,7 +444,7 @@
                                     type="date"
                                     name="makkah_check_out"
                                     value="{{ old('makkah_check_out', $preparation->makkah_check_out?->format('Y-m-d')) }}"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -428,10 +475,13 @@
                                 <input
                                     type="text"
                                     name="madinah_hotel_name"
-                                    value="{{ old('madinah_hotel_name', $preparation->madinah_hotel_name) }}"
+                                    value="{{ old('madinah_hotel_name', $preparation->madinah_hotel_name ?: $preparation->schedule?->package?->hotel_madinah) }}"
                                     placeholder="Masukkan nama hotel di Madinah"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
+                                <p class="mt-1 text-xs text-gray-500">
+                                    Nilai awal mengikuti data hotel Madinah pada paket dan masih dapat disesuaikan.
+                                </p>
                             </div>
 
                             <div class="md:col-span-2">
@@ -442,7 +492,7 @@
                                 <textarea
                                     name="madinah_hotel_address"
                                     rows="3"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('madinah_hotel_address', $preparation->madinah_hotel_address) }}</textarea>
                             </div>
 
@@ -455,7 +505,7 @@
                                     type="date"
                                     name="madinah_check_in"
                                     value="{{ old('madinah_check_in', $preparation->madinah_check_in?->format('Y-m-d')) }}"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -468,7 +518,7 @@
                                     type="date"
                                     name="madinah_check_out"
                                     value="{{ old('madinah_check_out', $preparation->madinah_check_out?->format('Y-m-d')) }}"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -503,7 +553,7 @@
                                     name="transportation_details"
                                     rows="4"
                                     placeholder="Contoh: Bus dari bandara ke hotel, transportasi antarkota, dan transportasi ziarah..."
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('transportation_details', $preparation->transportation_details) }}</textarea>
 
                             </div>
@@ -518,7 +568,7 @@
                                     name="equipment_notes"
                                     rows="4"
                                     placeholder="Contoh: Koper, seragam, kain ihram, perlengkapan ibadah, dan perlengkapan lainnya..."
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('equipment_notes', $preparation->equipment_notes) }}</textarea>
 
                             </div>
@@ -553,7 +603,7 @@
                                     type="datetime-local"
                                     name="manasik_at"
                                     value="{{ old('manasik_at', $preparation->manasik_at?->format('Y-m-d\TH:i')) }}"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -567,7 +617,7 @@
                                     name="manasik_location"
                                     value="{{ old('manasik_location', $preparation->manasik_location) }}"
                                     placeholder="Masukkan lokasi manasik"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -580,7 +630,7 @@
                                 <textarea
                                     name="manasik_notes"
                                     rows="3"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('manasik_notes', $preparation->manasik_notes) }}</textarea>
 
                             </div>
@@ -615,7 +665,7 @@
                                     type="datetime-local"
                                     name="briefing_at"
                                     value="{{ old('briefing_at', $preparation->briefing_at?->format('Y-m-d\TH:i')) }}"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -629,7 +679,7 @@
                                     name="briefing_location"
                                     value="{{ old('briefing_location', $preparation->briefing_location) }}"
                                     placeholder="Masukkan lokasi briefing"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                             </div>
 
@@ -642,7 +692,7 @@
                                 <textarea
                                     name="briefing_notes"
                                     rows="3"
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('briefing_notes', $preparation->briefing_notes) }}</textarea>
 
                             </div>
@@ -671,7 +721,7 @@
                                 <select
                                     name="status"
                                     required
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >
 
                                     <option value="draft" @selected(old('status', $preparation->status) === 'draft')>
@@ -704,7 +754,7 @@
                                     name="notes"
                                     rows="3"
                                     placeholder="Catatan tambahan persiapan..."
-                                    class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                 >{{ old('notes', $preparation->notes) }}</textarea>
 
                             </div>
@@ -870,7 +920,7 @@
                                         <select
                                             name="jamaah_id"
                                             required
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                             <option value="">Pilih Jamaah</option>
                                             @foreach ($roomJamaahs as $jamaah)
@@ -888,7 +938,7 @@
                                         <select
                                             name="city"
                                             required
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                             <option value="">Pilih Lokasi</option>
                                             <option value="makkah" @selected(old('city') === 'makkah')>Makkah</option>
@@ -907,7 +957,7 @@
                                             required
                                             maxlength="50"
                                             placeholder="Contoh: 301"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
 
@@ -918,7 +968,7 @@
                                         <select
                                             name="room_type"
                                             required
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                             <option value="">Pilih Tipe Kamar</option>
                                             @foreach ($roomTypes as $value => $label)
@@ -938,7 +988,7 @@
                                             name="notes"
                                             value="{{ old('notes') }}"
                                             placeholder="Catatan tambahan penempatan kamar"
-                                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                                         >
                                     </div>
                                 </div>
@@ -1037,7 +1087,7 @@
                                                         <select
                                                             name="jamaah_id"
                                                             required
-                                                            class="w-full rounded-lg border-gray-300 text-xs"
+                                                            class="w-full rounded-lg border border-gray-300 text-xs"
                                                         >
                                                             @foreach ($roomJamaahs as $jamaah)
                                                                 <option value="{{ $jamaah->id }}" @selected($room->jamaah_id == $jamaah->id)>
@@ -1052,7 +1102,7 @@
                                                         <select
                                                             name="city"
                                                             required
-                                                            class="w-full rounded-lg border-gray-300 text-xs"
+                                                            class="w-full rounded-lg border border-gray-300 text-xs"
                                                         >
                                                             <option value="makkah" @selected($room->city === 'makkah')>Makkah</option>
                                                             <option value="madinah" @selected($room->city === 'madinah')>Madinah</option>
@@ -1067,7 +1117,7 @@
                                                             value="{{ $room->room_number }}"
                                                             required
                                                             maxlength="50"
-                                                            class="w-full rounded-lg border-gray-300 text-xs"
+                                                            class="w-full rounded-lg border border-gray-300 text-xs"
                                                         >
 
                                                         <label class="block text-xs font-medium text-gray-600">
@@ -1076,7 +1126,7 @@
                                                         <select
                                                             name="room_type"
                                                             required
-                                                            class="w-full rounded-lg border-gray-300 text-xs"
+                                                            class="w-full rounded-lg border border-gray-300 text-xs"
                                                         >
                                                             @foreach ($roomTypes as $value => $label)
                                                                 <option value="{{ $value }}" @selected($room->room_type === $value)>
@@ -1092,7 +1142,7 @@
                                                             type="text"
                                                             name="notes"
                                                             value="{{ $room->notes }}"
-                                                            class="w-full rounded-lg border-gray-300 text-xs"
+                                                            class="w-full rounded-lg border border-gray-300 text-xs"
                                                         >
 
                                                         <button
@@ -1419,7 +1469,7 @@
                         <select
                             name="jamaah_id"
                             required
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                         >
 
                             <option value="">
@@ -1452,7 +1502,7 @@
                         <select
                             name="category"
                             required
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                         >
 
                             <option value="">
@@ -1489,7 +1539,7 @@
                             required
                             maxlength="255"
                             placeholder="Contoh: Koper jamaah"
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                         >
 
                     </div>
@@ -1504,7 +1554,7 @@
                         <select
                             name="status"
                             required
-                            class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                            class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                         >
 
                             <option value="belum" @selected(old('status', 'belum') === 'belum')>
@@ -1536,7 +1586,7 @@
                         name="notes"
                         rows="2"
                         placeholder="Catatan tambahan apabila diperlukan..."
-                        class="w-full rounded-lg border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
+                        class="w-full rounded-lg border border-gray-300 text-sm focus:border-yellow-400 focus:ring-yellow-400"
                     >{{ old('notes') }}</textarea>
 
                 </div>
@@ -1681,7 +1731,7 @@
                                     form="bulkChecklistForm"
                                     name="checklists[{{ $checklist->id }}][status]"
                                     required
-                                    class="w-40 rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-40 rounded-lg border border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                                     <option value="belum" @selected($checklist->status === 'belum')>Belum</option>
                                     <option value="proses" @selected($checklist->status === 'proses')>Dalam Proses</option>
@@ -1695,7 +1745,7 @@
                                     value="{{ $checklist->notes }}"
                                     maxlength="1000"
                                     placeholder="Catatan (opsional)"
-                                    class="w-48 rounded-lg border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
+                                    class="w-48 rounded-lg border border-gray-300 text-xs focus:border-yellow-400 focus:ring-yellow-400"
                                 >
                                 @if ($checklist->checked_at)
                                     <span class="text-xs text-gray-400">{{ $checklist->checked_at->format('d M Y, H:i') }}</span>
