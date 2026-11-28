@@ -12,10 +12,10 @@ use Illuminate\Validation\ValidationException;
 
 class PaymentController extends Controller
 {
-    /** Menampilkan tagihan dan ringkasan pembayaran setiap jamaah. */
     public function index()
     {
-        $jamaahs = Jamaah::with('package')
+        $jamaahs = Jamaah::where('status', '!=', 'dibatalkan')
+            ->with('package')
             ->withSum([
                 'payments as total_paid' => function ($query) {
                     $query->where('status', 'paid');
@@ -32,10 +32,6 @@ class PaymentController extends Controller
         return view('karyawan.payments.index', compact('jamaahs'));
     }
 
-    /**
-     * Mencatat pembayaran langsung yang benar-benar telah diterima Karyawan.
-     * Pembayaran online dibuat sendiri oleh Jamaah melalui portal Jamaah.
-     */
     public function storeManual(Request $request, Jamaah $jamaah)
     {
         $validated = $request->validate([
@@ -77,7 +73,6 @@ class PaymentController extends Controller
                 ]);
             }
 
-            // Hindari pencatatan tunai ganda ketika pembayaran online masih pending.
             if ($lockedJamaah->payments()->where('status', 'pending')->exists()) {
                 throw ValidationException::withMessages([
                     'amount' => 'Masih ada transaksi online yang menunggu konfirmasi. Pastikan transaksi tersebut selesai atau kedaluwarsa sebelum mencatat pembayaran langsung.',
@@ -109,7 +104,6 @@ class PaymentController extends Controller
             ->with('success', 'Pembayaran langsung berhasil dicatat. Riwayat pembayaran Jamaah telah diperbarui.');
     }
 
-    /** Menampilkan riwayat seluruh transaksi, baik dari Jamaah maupun Karyawan. */
     public function history()
     {
         $payments = Payment::with(['jamaah', 'creator'])
@@ -126,7 +120,6 @@ class PaymentController extends Controller
         return view('karyawan.payments.history', compact('payments', 'summary'));
     }
 
-    /** Menentukan tagihan dari snapshot; fallback ke harga paket hanya bila belum disimpan. */
     private function resolveAndRememberBill(Jamaah $jamaah): ?int
     {
         $storedBill = $jamaah->total_bill !== null

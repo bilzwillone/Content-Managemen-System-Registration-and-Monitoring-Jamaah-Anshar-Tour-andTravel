@@ -610,9 +610,7 @@
                         .classList.remove('hidden');
 
                 });
-
             });
-
         });
     </script>
 

@@ -308,14 +308,23 @@
                                     </p>
                                 </div>
 
-                                 @php
-                                    $whatsappMessage = "Assalamu'alaikum, saya ingin bertanya mengenai paket umroh berikut:\n\n"
-                                        . "Nama Paket: {$package->name}\n"
-                                        . "Durasi: " . ($package->duration_days ? $package->duration_days . ' Hari' : 'Belum ditentukan') . "\n"
-                                        . "Harga: " . ($package->price !== null ? 'Rp' . number_format((float) $package->price, 0, ',', '.') : 'Hubungi Kami') . "\n\n"
-                                        . "Mohon informasi lebih lanjut mengenai paket tersebut. Terima kasih.";
+                                @php
+                                    $whatsappMessage = "Assalamu'alaikum Anshar Travel.\n\n"
+                                        . "Saya tertarik dengan paket umroh {$package->name}. "
+                                        . "Berdasarkan informasi yang tersedia, paket ini memiliki durasi perjalanan "
+                                        . ($package->duration_days
+                                            ? $package->duration_days . ' hari'
+                                            : 'yang belum ditentukan')
+                                        . " dengan harga "
+                                        . ($package->price !== null
+                                            ? 'Rp ' . number_format((float) $package->price, 0, ',', '.')
+                                            : 'yang belum dicantumkan')
+                                        . ".\n\n"
+                                        . "Apakah saya bisa mendapatkan informasi lebih lanjut mengenai jadwal keberangkatan, "
+                                        . "fasilitas, dan persyaratan pendaftaran paket tersebut?\n\n"
+                                        . "Terima kasih.";
 
-                                    $whatsappUrl = 'https://wa.me/6289519773633?text=' . urlencode($whatsappMessage);
+                                    $whatsappUrl = 'https://wa.me/6282311150505?text=' . urlencode($whatsappMessage);
                                 @endphp
 
                                 <a

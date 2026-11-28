@@ -14,16 +14,15 @@ class Jamaah extends Model
         'prospect_id',
         'user_id',
         'package_id',
-
         'total_bill',
-
+        'cancelled_at',
+        'cancellation_reason',
         'name',
         'phone',
         'email',
         'address',
         'registration_date',
         'status',
-
         'branch_office',
         'registration_number',
 
@@ -56,6 +55,7 @@ class Jamaah extends Model
             'registration_date' => 'date',
             'planned_departure_date' => 'date',
             'birth_date' => 'date',
+            'cancelled_at' => 'datetime',
         ];
     }
 

@@ -198,8 +198,8 @@ Route::middleware(['auth', 'role:karyawan'])
             [ProspectController::class, 'convertToJamaah']
         )->name('prospects.convert');
 
-        Route::get('/jamaahs', [JamaahController::class, 'index'])
-            ->name('jamaahs.index');
+        Route::post('/jamaahs/{jamaah}/cancel', [JamaahController::class, 'cancel'])
+            ->name('jamaahs.cancel');
 
         Route::get('/jamaahs/{jamaah}/edit', [JamaahController::class, 'edit'])
             ->name('jamaahs.edit');

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Package extends Model
 {
@@ -40,7 +41,11 @@ class Package extends Model
 
     public function images(): HasMany
     {
-        return $this->hasMany(PackageImage::class)
-            ->orderBy('sort_order');
+        return $this->hasMany(PackageImage::class);
+    }
+
+    public function schedule(): HasOne
+    {
+        return $this->hasOne(Schedule::class);
     }
 }

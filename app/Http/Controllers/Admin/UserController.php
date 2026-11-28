@@ -7,6 +7,9 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
+use App\Models\Jamaah;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
@@ -63,60 +66,85 @@ class UserController extends Controller
         ));
     }
 
-    /**
-     * Menampilkan formulir tambah pengguna.
-     */
     public function create()
     {
         return view('admin.users.create');
     }
-
-    /**
-     * Menyimpan akun pengguna baru.
-     */
+    
     public function store(Request $request)
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'role' => ['required', 'in:admin,karyawan,muthawif,jamaah'],
             'password' => ['required', 'confirmed', Password::defaults()],
-        ], [
-            'name.required' => 'Nama pengguna wajib diisi.',
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
-            'email.unique' => 'Email tersebut sudah digunakan.',
-            'role.required' => 'Role pengguna wajib dipilih.',
-            'role.in' => 'Role pengguna tidak valid.',
-            'password.required' => 'Password wajib diisi.',
-            'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);
 
-        $user = new User();
+        $email = mb_strtolower(trim($validated['email']));
 
-        $user->name = $validated['name'];
-        $user->email = $validated['email'];
-        $user->role = $validated['role'];
-        $user->password = $validated['password'];
+        $user = DB::transaction(function () use ($validated, $email) {
 
-        $user->save();
+            $jamaah = null;
+
+            if ($validated['role'] === User::ROLE_JAMAAH) {
+
+                $matches = Jamaah::query()
+                    ->whereRaw('LOWER(TRIM(email)) = ?', [$email])
+                    ->lockForUpdate()
+                    ->limit(2)
+                    ->get();
+
+                if ($matches->count() === 0) {
+                    throw ValidationException::withMessages([
+                        'email' => 'Data jamaah dengan email tersebut tidak ditemukan. Pastikan calon jamaah sudah dikonversi menjadi jamaah dan emailnya sudah sesuai.',
+                    ]);
+                }
+
+                if ($matches->count() > 1) {
+                    throw ValidationException::withMessages([
+                        'email' => 'Ditemukan lebih dari satu data jamaah dengan email tersebut. Silakan periksa data terlebih dahulu.',
+                    ]);
+                }
+
+                $jamaah = $matches->first();
+
+                if ($jamaah->user_id !== null) {
+                    throw ValidationException::withMessages([
+                        'email' => 'Data jamaah ini sudah terhubung dengan akun lain.',
+                    ]);
+                }
+            }
+
+            $user = new User();
+            $user->name = $validated['name'];
+            $user->email = $email;
+            $user->role = $validated['role'];
+            $user->password = $validated['password'];
+            $user->save();
+
+            if ($jamaah) {
+                $jamaah->user_id = $user->id;
+                $jamaah->save();
+            }
+
+            return $user;
+        });
 
         return redirect()
             ->route('admin.users.index')
-            ->with('success', 'Akun pengguna berhasil ditambahkan.');
+            ->with(
+                'success',
+                'Akun berhasil dibuat dan data jamaah berhasil dihubungkan.'
+            );
     }
 
-    /**
-     * Menampilkan formulir edit pengguna.
-     */
+
+
     public function edit(User $user)
     {
         return view('admin.users.edit', compact('user'));
     }
 
-    /**
-     * Memperbarui data pengguna.
-     */
     public function update(Request $request, User $user)
     {
         $validated = $request->validate([

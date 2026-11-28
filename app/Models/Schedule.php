@@ -5,10 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 
 class Schedule extends Model
 {
     protected $fillable = [
+        'package_id',
         'name',
         'type',
         'departure_date',
@@ -21,6 +24,11 @@ class Schedule extends Model
         'is_visible',
         'status',
     ];
+
+    public function package(): BelongsTo
+    {
+        return $this->belongsTo(Package::class);
+    }
 
     protected function casts(): array
     {

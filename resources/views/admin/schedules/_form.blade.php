@@ -2,55 +2,138 @@
 @php
     $schedule = $schedule ?? null;
 
-    $departureValue = old(
-        'departure_date',
-        $schedule?->departure_date?->format('Y-m-d') ?? ''
+    $selectedPackageId = old(
+        'package_id',
+        $schedule?->package_id
     );
 
-    $returnValue = old(
-        'return_date',
-        $schedule?->return_date?->format('Y-m-d') ?? ''
-    );
+    $packageData = $packages->mapWithKeys(function ($package) {
+        return [
+            $package->id => [
+                'name' => $package->name,
+                'departure_date' => $package->departure_date?->format('Y-m-d'),
+                'duration_days' => (int) $package->duration_days,
+                'airline' => $package->airline ?? '-',
+            ]
+        ];
+    });
 @endphp
 
-<div class="space-y-6">
+{{-- INFORMASI PERJALANAN --}}
+<div class="overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div class="border-b border-gray-100 px-5 py-4">
+        <h3 class="font-semibold text-gray-900">Informasi Perjalanan</h3>
+        <p class="mt-1 text-xs text-gray-500">
+            Pilih paket umroh. Informasi perjalanan akan diambil otomatis dari data paket.
+        </p>
+    </div>
 
-    {{-- INFORMASI PERJALANAN --}}
-    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div class="grid grid-cols-1 gap-5 p-5">
 
-        <div class="border-b border-gray-100 px-6 py-4">
-            <h2 class="font-semibold text-gray-800">
-                Informasi Perjalanan
-            </h2>
-            <p class="mt-1 text-xs text-gray-500">
-                Masukkan informasi dasar jadwal keberangkatan.
-            </p>
+        {{-- PILIH PAKET --}}
+        <div>
+            <label for="package_id" class="mb-2 block text-sm font-medium text-gray-700">
+                Paket Umroh <span class="text-red-500">*</span>
+            </label>
+
+            <select
+                name="package_id"
+                id="package_id"
+                required
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
+            >
+                <option value="">Pilih Paket Umroh</option>
+
+                @foreach ($packages as $package)
+                    <option
+                        value="{{ $package->id }}"
+                        @selected((string) $selectedPackageId === (string) $package->id)
+                    >
+                        {{ $package->name }}
+                    </option>
+                @endforeach
+            </select>
+
+            @error('package_id')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
+
+            @if ($packages->isEmpty())
+                <p class="mt-2 text-sm text-red-600">
+                    Belum ada paket yang dapat dijadwalkan. Periksa tanggal, durasi, dan jadwal paket yang sudah tersedia.
+                </p>
+            @endif
         </div>
 
-        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
+        {{-- INFORMASI OTOMATIS --}}
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 
-            <div class="md:col-span-2">
-                <label for="name" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Nama Paket Perjalanan <span class="text-red-500">*</span>
+            <div>
+                <label class="mb-2 block text-sm font-medium text-gray-700">
+                    Nama Paket
                 </label>
-
                 <input
                     type="text"
-                    name="name"
-                    id="name"
-                    value="{{ old('name', $schedule?->name) }}"
-                    placeholder="Contoh: Paket Umroh Reguler Desember 2026"
-                    required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+                    id="package_name_display"
+                    readonly
+                    placeholder="Otomatis dari paket"
+                    class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-600"
                 >
-
-                @error('name')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
             </div>
 
             <div>
-                <label for="type" class="mb-2 block text-sm font-semibold text-gray-700">
+                <label class="mb-2 block text-sm font-medium text-gray-700">
+                    Maskapai
+                </label>
+                <input
+                    type="text"
+                    id="airline_display"
+                    readonly
+                    placeholder="Otomatis dari paket"
+                    class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-600"
+                >
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-gray-700">
+                    Tanggal Keberangkatan
+                </label>
+                <input
+                    type="text"
+                    id="departure_display"
+                    readonly
+                    placeholder="Otomatis dari paket"
+                    class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-600"
+                >
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-gray-700">
+                    Tanggal Kepulangan
+                </label>
+                <input
+                    type="text"
+                    id="return_display"
+                    readonly
+                    placeholder="Dihitung otomatis"
+                    class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-600"
+                >
+            </div>
+
+            <div>
+                <label class="mb-2 block text-sm font-medium text-gray-700">
+                    Durasi Perjalanan
+                </label>
+                <input
+                    type="text"
+                    id="duration_display"
+                    readonly
+                    placeholder="Otomatis dari paket"
+                    class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-600"
+                >
+            </div>
+            <div>
+                <label for="type" class="mb-2 block text-sm font-medium text-gray-700">
                     Jenis Perjalanan <span class="text-red-500">*</span>
                 </label>
 
@@ -58,277 +141,233 @@
                     name="type"
                     id="type"
                     required
-                    class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+                    class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
                 >
-                    <option value="">Pilih Jenis Perjalanan</option>
-
-                    <option value="umrah"
-                        {{ old('type', $schedule?->type) === 'umrah' ? 'selected' : '' }}>
+                    <option
+                        value="umrah"
+                        @selected(old('type', $schedule?->type ?? 'umrah') === 'umrah')
+                    >
                         Umroh
                     </option>
 
-                    <option value="tour"
-                        {{ old('type', $schedule?->type) === 'tour' ? 'selected' : '' }}>
+                    <option
+                        value="tour"
+                        @selected(old('type', $schedule?->type) === 'tour')
+                    >
                         Tour & Wisata
                     </option>
                 </select>
 
                 @error('type')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>
-
-            <div>
-                <label for="airline" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Maskapai
-                </label>
-
-                <input
-                    type="text"
-                    name="airline"
-                    id="airline"
-                    value="{{ old('airline', $schedule?->airline) }}"
-                    placeholder="Contoh: Saudi Airlines"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-                >
-
-                @error('airline')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="departure_date" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Tanggal Keberangkatan <span class="text-red-500">*</span>
-                </label>
-
-                <input
-                    type="date"
-                    name="departure_date"
-                    id="departure_date"
-                    value="{{ $departureValue }}"
-                    required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-                >
-
-                @error('departure_date')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="return_date" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Tanggal Kepulangan <span class="text-red-500">*</span>
-                </label>
-
-                <input
-                    type="date"
-                    name="return_date"
-                    id="return_date"
-                    value="{{ $returnValue }}"
-                    required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-                >
-
-                @error('return_date')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
         </div>
     </div>
+</div>
 
-
-    {{-- KAPASITAS PESERTA --}}
-    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-
-        <div class="border-b border-gray-100 px-6 py-4">
-            <h2 class="font-semibold text-gray-800">
-                Kapasitas Peserta
-            </h2>
-            <p class="mt-1 text-xs text-gray-500">
-                Atur jumlah kursi dan jumlah peserta yang sudah terdaftar.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
-
-            <div>
-                <label for="total_seats" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Total Kursi <span class="text-red-500">*</span>
-                </label>
-
-                <input
-                    type="number"
-                    name="total_seats"
-                    id="total_seats"
-                    min="1"
-                    value="{{ old('total_seats', $schedule?->total_seats ?? 30) }}"
-                    required
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-                >
-
-                @error('total_seats')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="booked_seats" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Kursi Terisi
-                </label>
-
-                <input
-                    type="number"
-                    name="booked_seats"
-                    id="booked_seats"
-                    min="0"
-                    value="{{ old('booked_seats', $schedule?->booked_seats ?? 0) }}"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-                >
-
-                @error('booked_seats')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="md:col-span-2">
-                <div class="rounded-lg bg-amber-50 px-4 py-3">
-                    <p class="text-xs leading-6 text-amber-800">
-                        <strong>Informasi:</strong> Sisa kursi dihitung otomatis dari total kursi dikurangi kursi terisi. Status ketersediaan akan mengikuti jumlah kursi dan tanggal keberangkatan.
-                    </p>
-                </div>
-            </div>
-
-        </div>
+{{-- KAPASITAS PESERTA --}}
+<div class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div class="border-b border-gray-100 px-5 py-4">
+        <h3 class="font-semibold text-gray-900">Kapasitas Peserta</h3>
+        <p class="mt-1 text-xs text-gray-500">
+            Tentukan jumlah maksimal jamaah untuk jadwal keberangkatan ini.
+        </p>
     </div>
 
-
-    {{-- DESKRIPSI --}}
-    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-
-        <div class="border-b border-gray-100 px-6 py-4">
-            <h2 class="font-semibold text-gray-800">
-                Deskripsi Perjalanan
-            </h2>
-            <p class="mt-1 text-xs text-gray-500">
-                Informasi tambahan mengenai jadwal perjalanan.
-            </p>
-        </div>
-
-        <div class="p-6">
-
-            <label for="description" class="mb-2 block text-sm font-semibold text-gray-700">
-                Deskripsi
+    <div class="p-5">
+        <div>
+            <label for="total_seats" class="mb-2 block text-sm font-medium text-gray-700">
+                Total Kursi <span class="text-red-500">*</span>
             </label>
 
-            <textarea
-                name="description"
-                id="description"
-                rows="5"
-                placeholder="Tuliskan informasi tambahan mengenai perjalanan..."
-                class="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-            >{{ old('description', $schedule?->description) }}</textarea>
+            <input
+                type="number"
+                name="total_seats"
+                id="total_seats"
+                min="1"
+                max="100000"
+                required
+                value="{{ old('total_seats', $schedule?->total_seats ?? 30) }}"
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
+            >
 
-            @error('description')
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+            @error('total_seats')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
             @enderror
+        </div>
 
+        <div class="mt-4 rounded-lg bg-amber-50 p-4 text-sm text-amber-800">
+            <strong>Informasi:</strong>
+            Kursi terisi akan dihitung dari data jamaah yang sudah terdaftar pada paket ini.
+            Admin hanya perlu menentukan total kapasitas kursi.
         </div>
     </div>
-
-
-    {{-- PENGATURAN PUBLIKASI --}}
-    <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-
-        <div class="border-b border-gray-100 px-6 py-4">
-            <h2 class="font-semibold text-gray-800">
-                Pengaturan Publikasi
-            </h2>
-            <p class="mt-1 text-xs text-gray-500">
-                Atur status dan urutan jadwal pada website.
-            </p>
-        </div>
-
-        <div class="grid grid-cols-1 gap-5 p-6 md:grid-cols-2">
-
-            <div>
-                <label for="status" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Status Publikasi <span class="text-red-500">*</span>
-                </label>
-
-                <select
-                    name="status"
-                    id="status"
-                    required
-                    class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-                >
-                    <option value="draft"
-                        {{ old('status', $schedule?->status ?? 'draft') === 'draft' ? 'selected' : '' }}>
-                        Draft
-                    </option>
-
-                    <option value="published"
-                        {{ old('status', $schedule?->status) === 'published' ? 'selected' : '' }}>
-                        Published
-                    </option>
-                </select>
-
-                @error('status')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="sort_order" class="mb-2 block text-sm font-semibold text-gray-700">
-                    Urutan Tampilan
-                </label>
-
-                <input
-                    type="number"
-                    name="sort_order"
-                    id="sort_order"
-                    min="0"
-                    value="{{ old('sort_order', $schedule?->sort_order ?? ($nextSortOrder ?? 1)) }}"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
-                >
-
-                @error('sort_order')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="md:col-span-2">
-
-                <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-4">
-
-                    <input
-                        type="checkbox"
-                        name="is_visible"
-                        value="1"
-                        {{ old('is_visible', $schedule?->is_visible ?? true) ? 'checked' : '' }}
-                        class="mt-1 h-4 w-4 rounded border-gray-300 text-amber-500 focus:ring-amber-400"
-                    >
-
-                    <span>
-                        <span class="block text-sm font-semibold text-gray-800">
-                            Tampilkan di Website
-                        </span>
-
-                        <span class="mt-1 block text-xs text-gray-500">
-                            Aktifkan agar jadwal dapat dilihat oleh pengunjung website ketika statusnya Published.
-                        </span>
-                    </span>
-
-                </label>
-
-                @error('is_visible')
-                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                @enderror
-
-            </div>
-
-        </div>
-    </div>
-
 </div>
+
+{{-- DESKRIPSI --}}
+<div class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div class="border-b border-gray-100 px-5 py-4">
+        <h3 class="font-semibold text-gray-900">Deskripsi Perjalanan</h3>
+        <p class="mt-1 text-xs text-gray-500">
+            Informasi tambahan mengenai jadwal perjalanan.
+        </p>
+    </div>
+
+    <div class="p-5">
+        <textarea
+            name="description"
+            rows="4"
+            class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:border-yellow-400 focus:outline-none focus:ring-2 focus:ring-yellow-100"
+            placeholder="Masukkan deskripsi tambahan..."
+        >{{ old('description', $schedule?->description) }}</textarea>
+
+        @error('description')
+            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+        @enderror
+    </div>
+</div>
+
+{{-- PUBLIKASI --}}
+<div class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div class="border-b border-gray-100 px-5 py-4">
+        <h3 class="font-semibold text-gray-900">Pengaturan Publikasi</h3>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
+        <div>
+            <label for="status" class="mb-2 block text-sm font-medium text-gray-700">
+                Status Publikasi <span class="text-red-500">*</span>
+            </label>
+
+            <select
+                name="status"
+                id="status"
+                required
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm"
+            >
+                <option value="draft" @selected(old('status', $schedule?->status ?? 'draft') === 'draft')>
+                    Draft
+                </option>
+                <option value="published" @selected(old('status', $schedule?->status) === 'published')>
+                    Published
+                </option>
+            </select>
+
+            @error('status')
+                <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div>
+            <label for="sort_order" class="mb-2 block text-sm font-medium text-gray-700">
+                Urutan Tampilan
+            </label>
+
+            <input
+                type="number"
+                name="sort_order"
+                id="sort_order"
+                min="0"
+                value="{{ old('sort_order', $schedule?->sort_order ?? $nextSortOrder ?? 0) }}"
+                class="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm"
+            >
+        </div>
+
+        <div class="md:col-span-2">
+            <label class="flex items-center gap-3 text-sm text-gray-700">
+                <input
+                    type="checkbox"
+                    name="is_visible"
+                    value="1"
+                    @checked(old('is_visible', $schedule?->is_visible ?? true))
+                    class="rounded border-gray-300 text-yellow-500 focus:ring-yellow-400"
+                >
+                Tampilkan jadwal pada website
+            </label>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const packages = @json($packageData);
+
+    const packageSelect = document.getElementById('package_id');
+
+    const nameDisplay = document.getElementById('package_name_display');
+    const airlineDisplay = document.getElementById('airline_display');
+    const departureDisplay = document.getElementById('departure_display');
+    const returnDisplay = document.getElementById('return_display');
+    const durationDisplay = document.getElementById('duration_display');
+
+    function formatDate(dateString) {
+        if (!dateString) return '-';
+
+        const parts = dateString.split('-');
+        const date = new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            Number(parts[2])
+        );
+
+        return new Intl.DateTimeFormat('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        }).format(date);
+    }
+
+    function updatePackageInformation() {
+        const selectedId = packageSelect.value;
+        const selectedPackage = packages[selectedId];
+
+        if (!selectedPackage) {
+            nameDisplay.value = '';
+            airlineDisplay.value = '';
+            departureDisplay.value = '';
+            returnDisplay.value = '';
+            durationDisplay.value = '';
+            return;
+        }
+
+        nameDisplay.value = selectedPackage.name;
+        airlineDisplay.value = selectedPackage.airline || '-';
+
+        departureDisplay.value = formatDate(
+            selectedPackage.departure_date
+        );
+
+        const duration = Number(selectedPackage.duration_days);
+
+        durationDisplay.value = duration + ' Hari';
+
+        if (selectedPackage.departure_date && duration > 0) {
+            const parts = selectedPackage.departure_date.split('-');
+
+            const returnDate = new Date(
+                Number(parts[0]),
+                Number(parts[1]) - 1,
+                Number(parts[2])
+            );
+
+            returnDate.setDate(returnDate.getDate() + duration - 1);
+
+            const returnDateString = [
+                returnDate.getFullYear(),
+                String(returnDate.getMonth() + 1).padStart(2, '0'),
+                String(returnDate.getDate()).padStart(2, '0')
+            ].join('-');
+
+            returnDisplay.value = formatDate(returnDateString);
+        } else {
+            returnDisplay.value = '-';
+        }
+    }
+
+    packageSelect.addEventListener('change', updatePackageInformation);
+
+    // Menampilkan data paket saat halaman edit dibuka.
+    updatePackageInformation();
+});
+</script>

@@ -197,7 +197,7 @@
                                             @endif
                                         </td>
 
-                                        <!-- KOLOM AKSI -->
+                                        <!-- KOLOM AKSI -->                                        
                                         <td class="px-5 py-4">
                                             <div class="flex items-center justify-center gap-2 whitespace-nowrap">
 
@@ -214,8 +214,87 @@
                                                 >
                                                     Edit
                                                 </a>
+
+                                                <button
+                                                    type="button"
+                                                    onclick="document.getElementById('cancel-jamaah-{{ $jamaah->id }}').showModal()"
+                                                    class="rounded-md border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50"
+                                                >
+                                                    Batalkan
+                                                </button>
+
                                             </div>
+
+                                            {{-- MODAL KONFIRMASI PEMBATALAN --}}
+                                            <dialog
+                                                id="cancel-jamaah-{{ $jamaah->id }}"
+                                                class="w-full max-w-md rounded-xl p-0 shadow-xl backdrop:bg-black/40"
+                                            >
+                                                <form
+                                                    method="POST"
+                                                    action="{{ route('karyawan.jamaahs.cancel', $jamaah) }}"
+                                                    class="p-6"
+                                                >
+                                                    @csrf
+
+                                                    <div class="mb-4">
+                                                        <h3 class="text-lg font-bold text-gray-900">
+                                                            Batalkan Pendaftaran Jamaah?
+                                                        </h3>
+
+                                                        <p class="mt-2 text-sm text-gray-500">
+                                                            Kamu akan membatalkan pendaftaran:
+                                                        </p>
+
+                                                        <p class="mt-2 font-semibold text-gray-900">
+                                                            {{ $jamaah->name }}
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="mb-5">
+                                                        <label
+                                                            for="reason-{{ $jamaah->id }}"
+                                                            class="mb-2 block text-sm font-medium text-gray-700"
+                                                        >
+                                                            Alasan Pembatalan
+                                                            <span class="text-red-500">*</span>
+                                                        </label>
+
+                                                        <textarea
+                                                            name="cancellation_reason"
+                                                            id="reason-{{ $jamaah->id }}"
+                                                            rows="3"
+                                                            required
+                                                            maxlength="1000"
+                                                            placeholder="Contoh: Jamaah mengundurkan diri dan tidak jadi berangkat."
+                                                            class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                                                        ></textarea>
+
+                                                        <p class="mt-2 text-xs text-gray-500">
+                                                            Data pembayaran dan dokumen tetap disimpan sebagai arsip.
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="flex justify-end gap-2">
+                                                        <button
+                                                            type="button"
+                                                            onclick="document.getElementById('cancel-jamaah-{{ $jamaah->id }}').close()"
+                                                            class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                                                        >
+                                                            Kembali
+                                                        </button>
+
+                                                        <button
+                                                            type="submit"
+                                                            class="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
+                                                        >
+                                                            Ya, Batalkan
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            </dialog>
                                         </td>
+
 
                                     </tr>
 

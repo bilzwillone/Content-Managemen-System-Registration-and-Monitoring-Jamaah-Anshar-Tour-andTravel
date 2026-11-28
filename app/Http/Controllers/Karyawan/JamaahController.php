@@ -7,15 +7,14 @@ use App\Models\Jamaah;
 use App\Models\Package;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 
 class JamaahController extends Controller
 {
-    /**
-     * Menampilkan daftar Jamaah.
-     */
     public function index(Request $request)
     {
         $query = Jamaah::with(['package', 'prospect'])
+            ->where('status', '!=', 'dibatalkan')
             ->orderByDesc('registration_date')
             ->orderByDesc('id');
 
@@ -35,12 +34,15 @@ class JamaahController extends Controller
 
         $jamaahs = $query->paginate(10)->withQueryString();
 
-        $totalJamaahs = Jamaah::count();
-
-        $jamaahsWithPackage = Jamaah::whereNotNull('package_id')
+        $totalJamaahs = Jamaah::where('status', '!=', 'dibatalkan')
             ->count();
 
-        $jamaahsWithoutPackage = Jamaah::whereNull('package_id')
+        $jamaahsWithPackage = Jamaah::where('status', '!=', 'dibatalkan')
+            ->whereNotNull('package_id')
+            ->count();
+
+        $jamaahsWithoutPackage = Jamaah::where('status', '!=', 'dibatalkan')
+            ->whereNull('package_id')
             ->count();
 
         return view('karyawan.jamaahs.index', compact(
@@ -51,9 +53,6 @@ class JamaahController extends Controller
         ));
     }
 
-    /**
-     * Menampilkan detail profil Jamaah.
-     */
     public function show(Jamaah $jamaah)
     {
         $jamaah->load([
@@ -180,5 +179,45 @@ class JamaahController extends Controller
         return redirect()
             ->route('karyawan.jamaahs.show', $jamaah)
             ->with('success', 'Profil Jamaah berhasil diperbarui.');
+    }
+
+        public function cancel(Request $request, Jamaah $jamaah)
+    {
+        $validated = $request->validate([
+            'cancellation_reason' => [
+                'required',
+                'string',
+                'max:1000',
+            ],
+        ], [
+            'cancellation_reason.required' =>
+                'Alasan pembatalan wajib diisi.',
+        ]);
+
+        DB::transaction(function () use ($jamaah, $validated) {
+            $lockedJamaah = Jamaah::whereKey($jamaah->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedJamaah->status === 'dibatalkan') {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'cancellation_reason' =>
+                        'Pendaftaran jamaah sudah dibatalkan sebelumnya.',
+                ]);
+            }
+
+            $lockedJamaah->update([
+                'status' => 'dibatalkan',
+                'cancelled_at' => now(),
+                'cancellation_reason' => $validated['cancellation_reason'],
+            ]);
+        });
+
+        return redirect()
+            ->route('karyawan.jamaahs.index')
+            ->with(
+                'success',
+                'Pendaftaran jamaah berhasil dibatalkan. Riwayat pembayaran tetap tersimpan.'
+            );
     }
 }

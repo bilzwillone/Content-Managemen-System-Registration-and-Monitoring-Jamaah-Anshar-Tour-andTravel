@@ -194,7 +194,7 @@ class JamaahPortalController extends Controller
             // Hitung semua baris dengan email yang sama, termasuk yang sudah
             // terhubung ke akun lain, agar pencocokan ganda tidak salah taut.
             $matches = Jamaah::query()
-                ->whereRaw('LOWER(email) = ?', [mb_strtolower(trim($user->email))])
+                ->whereRaw('LOWER(TRIM(email)) = ?', [mb_strtolower(trim($user->email))])
                 ->lockForUpdate()
                 ->limit(2)
                 ->get();

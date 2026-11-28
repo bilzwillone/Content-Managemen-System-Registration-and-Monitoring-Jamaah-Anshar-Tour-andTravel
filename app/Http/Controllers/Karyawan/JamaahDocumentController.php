@@ -22,7 +22,8 @@ class JamaahDocumentController extends Controller
 
     public function index(Request $request)
     {
-        $query = Jamaah::with('package')
+        $query = Jamaah::where('status', '!=', 'dibatalkan')
+            ->with('package')
             ->withCount([
                 'documents as uploaded_documents_count' => function ($q) {
                     $q->whereNotNull('file_path');
@@ -44,15 +45,17 @@ class JamaahDocumentController extends Controller
         }
 
         $jamaahs = $query->paginate(10)->withQueryString();
+        $totalJamaahs = Jamaah::where('status', '!=', 'dibatalkan')
+            ->count();
 
-        $totalJamaahs = Jamaah::count();
-
-        $totalDocuments = JamaahDocument::count();
-
-        $verifiedDocuments = JamaahDocument::where(
-            'status',
-            'terverifikasi'
-        )->count();
+        $totalDocuments = JamaahDocument::whereHas('jamaah', function ($query) {
+            $query->where('status', '!=', 'dibatalkan');
+        })->count();
+        $verifiedDocuments = JamaahDocument::where('status', 'terverifikasi')
+            ->whereHas('jamaah', function ($query) {
+                $query->where('status', '!=', 'dibatalkan');
+            })
+            ->count();
 
         return view('karyawan.documents.index', compact(
             'jamaahs',
